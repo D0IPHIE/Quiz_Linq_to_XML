@@ -1,0 +1,3359 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kurs: C# LINQ to XML – Quiz Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0f1422;
+      --bg-sidebar: #151c2e;
+      --bg-card: #1b2438;
+      --bg-card-hover: #222d46;
+      --bg-input: #1e283e;
+      --bg-code: #0b0f1a;
+      --border-subtle: #232e47;
+      --border-light: #2e3c5b;
+      --accent-blue: #0a66c2;
+      --accent-blue-hover: #1373d9;
+      --accent-blue-soft: rgba(10, 102, 194, 0.2);
+      --accent-text: #60a5fa;
+      --sidebar-glass: rgba(21, 28, 46, 0.94);
+      --card-glass: rgba(27, 36, 56, 0.90);
+      --option-bg: rgba(15, 20, 34, 0.55);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.16);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.16);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --btn-white-bg: #f8fafc;
+      --btn-white-text: #0f172a;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+    }
+
+    /* ================= THEME PALETTEN ================= */
+    body[data-theme="sakura"] {
+      --bg-main: #fff0f5;
+      --bg-sidebar: #ffe4ee;
+      --bg-card: #fffafc;
+      --bg-card-hover: #fde4ee;
+      --bg-input: #fff5f8;
+      --bg-code: #2b1822;
+      --border-subtle: #f4c2d4;
+      --border-light: #e89bb8;
+      --accent-blue: #d81b60;
+      --accent-blue-hover: #ad1457;
+      --accent-blue-soft: rgba(216, 27, 96, 0.14);
+      --accent-text: #ad1457;
+      --sidebar-glass: rgba(255, 232, 241, 0.90);
+      --card-glass: rgba(255, 250, 252, 0.90);
+      --option-bg: rgba(255, 240, 246, 0.78);
+      --text-primary: #4a1c32;
+      --text-secondary: #7a445d;
+      --text-muted: #9e6b82;
+      --btn-white-bg: #ffffff;
+      --btn-white-text: #4a1c32;
+    }
+
+    body[data-theme="raindrop"] {
+      --bg-main: #09131e;
+      --bg-sidebar: #0e1b2b;
+      --bg-card: #132438;
+      --bg-card-hover: #19304a;
+      --bg-input: #14273d;
+      --bg-code: #060d15;
+      --border-subtle: #1e3754;
+      --border-light: #2b4e75;
+      --accent-blue: #0ea5e9;
+      --accent-blue-hover: #38bdf8;
+      --accent-blue-soft: rgba(14, 165, 233, 0.18);
+      --accent-text: #38bdf8;
+      --sidebar-glass: rgba(14, 27, 43, 0.90);
+      --card-glass: rgba(19, 36, 56, 0.88);
+      --option-bg: rgba(9, 19, 30, 0.55);
+      --text-primary: #f0f9ff;
+      --text-secondary: #93c5fd;
+      --text-muted: #60a5fa;
+    }
+
+    body[data-theme="nebel"] {
+      --bg-main: #0e1514;
+      --bg-sidebar: #141e1c;
+      --bg-card: #1a2725;
+      --bg-card-hover: #223330;
+      --bg-input: #1c2a27;
+      --bg-code: #090e0d;
+      --border-subtle: #273936;
+      --border-light: #364e4a;
+      --accent-blue: #10b981;
+      --accent-blue-hover: #34d399;
+      --accent-blue-soft: rgba(16, 185, 129, 0.18);
+      --accent-text: #34d399;
+      --sidebar-glass: rgba(20, 30, 28, 0.88);
+      --card-glass: rgba(26, 39, 37, 0.86);
+      --option-bg: rgba(14, 21, 20, 0.55);
+      --text-primary: #ecfdf5;
+      --text-secondary: #a7f3d0;
+      --text-muted: #6ee7b7;
+    }
+
+    body[data-theme="lichterschweif"] {
+      --bg-main: #060711;
+      --bg-sidebar: #0c0e1f;
+      --bg-card: #12152e;
+      --bg-card-hover: #191d3f;
+      --bg-input: #141834;
+      --bg-code: #05060d;
+      --border-subtle: #232852;
+      --border-light: #343b75;
+      --accent-blue: #f59e0b;
+      --accent-blue-hover: #fbbf24;
+      --accent-blue-soft: rgba(245, 158, 11, 0.18);
+      --accent-text: #fbbf24;
+      --sidebar-glass: rgba(12, 14, 31, 0.88);
+      --card-glass: rgba(18, 21, 46, 0.86);
+      --option-bg: rgba(6, 7, 17, 0.58);
+      --text-primary: #fefce8;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+    }
+
+    body[data-theme="matrix"] {
+      --bg-main: #040b06;
+      --bg-sidebar: #08140c;
+      --bg-card: #0c1d12;
+      --bg-card-hover: #12291a;
+      --bg-input: #0e2215;
+      --bg-code: #020704;
+      --border-subtle: #163621;
+      --border-light: #204f30;
+      --accent-blue: #22c55e;
+      --accent-blue-hover: #4ade80;
+      --accent-blue-soft: rgba(34, 197, 94, 0.18);
+      --accent-text: #4ade80;
+      --sidebar-glass: rgba(8, 20, 12, 0.90);
+      --card-glass: rgba(12, 29, 18, 0.88);
+      --option-bg: rgba(4, 11, 6, 0.62);
+      --text-primary: #dcfce7;
+      --text-secondary: #86efac;
+      --text-muted: #4ade80;
+    }
+
+    body[data-theme="aurora"] {
+      --bg-main: #080f1e;
+      --bg-sidebar: #0d172c;
+      --bg-card: #13213d;
+      --bg-card-hover: #1a2d52;
+      --bg-input: #152544;
+      --bg-code: #050a14;
+      --border-subtle: #20355e;
+      --border-light: #2e4b82;
+      --accent-blue: #2dd4bf;
+      --accent-blue-hover: #5eead4;
+      --accent-blue-soft: rgba(45, 212, 191, 0.18);
+      --accent-text: #5eead4;
+      --sidebar-glass: rgba(13, 23, 44, 0.88);
+      --card-glass: rgba(19, 33, 61, 0.86);
+      --option-bg: rgba(8, 15, 30, 0.55);
+      --text-primary: #f0fdfa;
+      --text-secondary: #99f6e4;
+      --text-muted: #5eead4;
+    }
+
+    body[data-theme="cosmos"] {
+      --bg-main: #090717;
+      --bg-sidebar: #100d26;
+      --bg-card: #171336;
+      --bg-card-hover: #201a4a;
+      --bg-input: #19153b;
+      --bg-code: #05040d;
+      --border-subtle: #282159;
+      --border-light: #39307d;
+      --accent-blue: #a855f7;
+      --accent-blue-hover: #c084fc;
+      --accent-blue-soft: rgba(168, 85, 247, 0.2);
+      --accent-text: #c084fc;
+      --sidebar-glass: rgba(16, 13, 38, 0.88);
+      --card-glass: rgba(23, 19, 54, 0.86);
+      --option-bg: rgba(9, 7, 23, 0.58);
+      --text-primary: #faf5ff;
+      --text-secondary: #d8b4fe;
+      --text-muted: #a855f7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      overflow-x: hidden;
+      line-height: 1.5;
+      transition: background-color 0.35s ease, color 0.3s ease;
+    }
+
+    /* ================= HINTERGRUND-CANVASES (STRICTLY NON-BLOCKING) ================= */
+    #bgTreesCanvas,
+    #bgEffectsCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none !important;
+    }
+
+    #bgTreesCanvas { z-index: 0; }
+    #bgEffectsCanvas { z-index: 1; }
+
+    /* ================= LEFT SIDEBAR ================= */
+    .sidebar {
+      width: 280px;
+      min-width: 280px;
+      background-color: var(--sidebar-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 14px;
+      transition: width 0.25s ease, min-width 0.25s ease, transform 0.25s ease, background-color 0.3s ease;
+      z-index: 30;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .sidebar::-webkit-scrollbar { width: 5px; }
+    .sidebar::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 4px; }
+
+    .sidebar.collapsed {
+      width: 76px;
+      min-width: 76px;
+    }
+
+    .sidebar.collapsed .hide-collapsed {
+      display: none !important;
+    }
+
+    .sidebar.collapsed .brand-row {
+      justify-content: center;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-blue), #38bdf8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      color: #fff;
+      box-shadow: 0 0 0 3px var(--accent-blue-soft);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--bg-input);
+      padding: 5px 10px;
+      border-radius: 20px;
+      border: 1px solid var(--border-subtle);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-primary);
+      border-color: var(--border-light);
+    }
+
+    .nav-section {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active-tab {
+      background: var(--bg-card);
+      border-color: var(--border-subtle);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .nav-badge {
+      background: var(--bg-card-hover);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Dropdown-Sektionen in der linken Sidebar */
+    .dropdown-wrapper {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .dropdown-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      border-radius: var(--radius-md);
+      user-select: none;
+      transition: background 0.15s;
+    }
+
+    .dropdown-header:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .dropdown-chevron {
+      transition: transform 0.2s ease;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .dropdown-header.closed .dropdown-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .dropdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    .dropdown-list.closed {
+      display: none;
+    }
+
+    .order-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 11px;
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      width: 100%;
+      transition: all 0.15s ease;
+      gap: 8px;
+    }
+
+    .order-item:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-primary);
+    }
+
+    .order-item.active {
+      background: var(--accent-blue);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 4px 12px var(--accent-blue-soft);
+    }
+
+    .order-item-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .order-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .start-tag {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .order-item:not(.active) .start-tag {
+      background: var(--accent-blue-soft);
+      color: var(--accent-text);
+    }
+
+    .theme-swatch-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .sidebar-footer {
+      padding-top: 12px;
+      margin-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* ================= MAIN SHELL ================= */
+    .app-shell {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      position: relative;
+      z-index: 15;
+    }
+
+    /* TOPBAR */
+    .topbar {
+      min-height: 66px;
+      background-color: var(--sidebar-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 28px;
+      gap: 14px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 35;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    .search-box {
+      position: relative;
+      width: 300px;
+      max-width: 100%;
+    }
+
+    .search-box input {
+      width: 100%;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 8px 46px 8px 34px;
+      color: var(--text-primary);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent-blue);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-kbd {
+      position: absolute;
+      right: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 10px;
+      color: var(--text-muted);
+      background: var(--bg-sidebar);
+      border: 1px solid var(--border-subtle);
+      padding: 1px 5px;
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    .search-results-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+      max-height: 290px;
+      overflow-y: auto;
+      z-index: 80;
+      display: none;
+    }
+
+    .search-results-dropdown.open {
+      display: block;
+    }
+
+    .search-result-item {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      cursor: pointer;
+      font-size: 12.5px;
+      color: var(--text-primary);
+    }
+
+    .search-result-item:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .search-result-item:last-child {
+      border-bottom: none;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Custom Popover Theme Switcher in Topbar (nie abgeschnitten, hoher z-index) */
+    .theme-popover-wrap {
+      position: relative;
+    }
+
+    .topbar-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background-color: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .topbar-pill-btn:hover {
+      background-color: var(--bg-card-hover);
+      border-color: var(--accent-blue);
+    }
+
+    .theme-popover-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 245px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 8px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      z-index: 90;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .theme-popover-menu.open {
+      display: flex;
+    }
+
+    .profile-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-left: 10px;
+      border-left: 1px solid var(--border-subtle);
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 12px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .profile-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .profile-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .profile-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* ================= CONTENT WORKSPACE ================= */
+    .workspace {
+      flex: 1;
+      padding: 24px 30px;
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
+      position: relative;
+      z-index: 15;
+    }
+
+    .course-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .course-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .course-meta {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mode-pill {
+      background: var(--accent-blue-soft);
+      color: var(--accent-text);
+      border: 1px solid var(--border-light);
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--card-glass);
+      border: 1px solid var(--border-subtle);
+      padding: 8px 14px;
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .timer-box:hover {
+      border-color: var(--accent-blue);
+    }
+
+    .timer-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-align: right;
+    }
+
+    .timer-label strong {
+      display: block;
+      color: var(--text-primary);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .timer-ring-wrap {
+      position: relative;
+      width: 54px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timer-ring-wrap svg {
+      transform: rotate(-90deg);
+    }
+
+    .timer-text {
+      position: absolute;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* QUIZ GRID (CENTER + RIGHT PANEL) */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 315px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .center-column {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .card {
+      background-color: var(--card-glass);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .question-topic-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent-text);
+      background: var(--accent-blue-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .question-heading {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .question-text {
+      font-size: 14.5px;
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    .code-block {
+      margin-top: 14px;
+      background-color: var(--bg-code);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 13px;
+      color: #e2e8f0;
+      overflow-x: auto;
+      line-height: 1.55;
+      position: relative;
+    }
+
+    .code-lang-badge {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      font-size: 10px;
+      font-family: 'Inter', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      background: rgba(30, 41, 59, 0.85);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .tok-kw { color: #60a5fa; font-weight: 500; }
+    .tok-type { color: #34d399; }
+    .tok-str { color: #fbbf24; }
+
+    /* ANSWER OPTIONS */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      background-color: var(--option-bg);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+      width: 100%;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13.5px;
+    }
+
+    .option-row:hover:not(.locked) {
+      background-color: var(--bg-card-hover);
+      border-color: var(--border-light);
+      color: var(--text-primary);
+    }
+
+    .option-row.locked {
+      cursor: default;
+    }
+
+    .option-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: var(--bg-card-hover);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .option-text {
+      flex: 1;
+    }
+
+    .option-status-icon {
+      font-weight: 700;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .option-row.selected-neutral {
+      background-color: var(--accent-blue-soft);
+      border-color: var(--accent-blue);
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .option-row.selected-neutral .option-badge {
+      background-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .option-row.correct {
+      background-color: var(--green-soft);
+      border-color: var(--green);
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .option-row.correct .option-badge {
+      background-color: var(--green);
+      color: #052e16;
+    }
+
+    .option-row.wrong {
+      background-color: var(--red-soft);
+      border-color: var(--red);
+      color: var(--text-primary);
+    }
+
+    .option-row.wrong .option-badge {
+      background-color: var(--red);
+      color: #ffffff;
+    }
+
+    .explanation-box {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 15px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    .explanation-box.visible {
+      display: block;
+    }
+
+    .explanation-box.is-right {
+      background-color: var(--green-soft);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: var(--text-primary);
+    }
+
+    .explanation-box.is-wrong {
+      background-color: var(--red-soft);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: var(--text-primary);
+    }
+
+    /* BOTTOM NAV BUTTONS */
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-white {
+      background-color: var(--btn-white-bg);
+      color: var(--btn-white-text);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-white:hover:not(:disabled) {
+      filter: brightness(0.95);
+    }
+
+    .btn-blue {
+      background-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .btn-blue:hover:not(:disabled) {
+      background-color: var(--accent-blue-hover);
+    }
+
+    /* RIGHT NAVIGATOR PANEL */
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .navigator-card {
+      background-color: var(--card-glass);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .nav-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+
+    .nav-card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .help-link {
+      color: var(--accent-text);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--accent-blue-soft);
+      border: 1px solid var(--border-light);
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .help-link:hover {
+      filter: brightness(1.15);
+    }
+
+    .question-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      max-height: 310px;
+      overflow-y: auto;
+      padding: 4px;
+    }
+
+    .question-grid::-webkit-scrollbar { width: 5px; }
+    .question-grid::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 4px; }
+
+    .q-dot {
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      background-color: var(--bg-card-hover);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+
+    .q-dot:hover {
+      filter: brightness(1.2);
+      color: var(--text-primary);
+    }
+
+    .q-dot.is-answered-neutral {
+      background-color: #3b82f6;
+      color: #ffffff;
+    }
+
+    .q-dot.is-correct {
+      background-color: var(--green);
+      color: #052e16;
+    }
+
+    .q-dot.is-wrong {
+      background-color: var(--red);
+      color: #ffffff;
+    }
+
+    .q-dot.is-current {
+      background-color: var(--accent-blue);
+      color: #ffffff;
+      box-shadow: 0 0 0 2px var(--bg-main), 0 0 0 4px var(--accent-blue);
+    }
+
+    .q-dot.is-flagged::after {
+      content: '';
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--amber);
+      border: 2px solid var(--bg-card);
+    }
+
+    .grid-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .flag-btn {
+      margin-top: 14px;
+      width: 100%;
+      padding: 9px 12px;
+      background: var(--option-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s;
+    }
+
+    .flag-btn:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-primary);
+    }
+
+    .flag-btn.flagged {
+      border-color: var(--amber);
+      color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .action-stack .btn {
+      width: 100%;
+      padding: 12px 16px;
+    }
+
+    /* ================= VIEWS (DASHBOARD & EVALUATION) ================= */
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--card-glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .stat-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .grade-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13.5px;
+    }
+
+    .grade-table th,
+    .grade-table td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .grade-table th {
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .grade-table tr.active-grade {
+      background: var(--accent-blue-soft);
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .review-item {
+      padding: 14px 16px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      margin-bottom: 10px;
+      background: var(--option-bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* ================= MODALS ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 10, 18, 0.78);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      max-width: 620px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 26px;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.65);
+      color: var(--text-primary);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      gap: 16px;
+    }
+
+    .setting-row:last-child {
+      border-bottom: none;
+    }
+
+    .setting-select {
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-light);
+      padding: 7px 12px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* TOAST NOTIFICATION */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--accent-blue);
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 250;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1080px) {
+      .quiz-layout {
+        grid-template-columns: 1fr;
+      }
+      .question-grid {
+        grid-template-columns: repeat(9, 1fr);
+        max-height: none;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        transform: translateX(-100%);
+      }
+      .sidebar.mobile-open {
+        transform: translateX(0);
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .workspace {
+        padding: 18px 16px;
+      }
+      .topbar {
+        padding: 10px 16px;
+      }
+      .question-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+  </style>
+</head>
+<body data-theme="standard">
+
+  <!-- Hintergrund-Canvases (strikt pointer-events: none, unterhalb der UI) -->
+  <canvas id="bgTreesCanvas"></canvas>
+  <canvas id="bgEffectsCanvas"></canvas>
+
+  <!-- ================= LEFT SIDEBAR ================= -->
+  <aside class="sidebar" id="sidebar">
+    <div>
+      <!-- Brand & Einklapp-Button -->
+      <div class="brand-row">
+        <div class="brand-left">
+          <div class="brand-logo">C#</div>
+          <span class="brand-title hide-collapsed">C# &amp; XML Academy</span>
+        </div>
+        <button type="button" class="icon-btn" id="collapseSidebarBtn" title="Sidebar ein-/ausklappen">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="9" y1="3" x2="9" y2="21"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Hauptnavigation -->
+      <nav class="nav-section">
+        <button type="button" class="nav-item active-tab" data-view="quizView" id="navQuizBtn">
+          <span class="nav-item-left">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span class="hide-collapsed">Dashboard (Quiz)</span>
+          </span>
+          <span class="nav-badge hide-collapsed" id="sidebarProgressBadge">0/54</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="evalView" id="navEvalBtn">
+          <span class="nav-item-left">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+            <span class="hide-collapsed">Auswertung &amp; Note</span>
+          </span>
+          <span class="nav-badge hide-collapsed" id="sidebarScoreBadge">–</span>
+        </button>
+      </nav>
+
+      <!-- Dropdown-Menü: Quiz-Reihenfolgen -->
+      <div class="dropdown-wrapper">
+        <div class="dropdown-header" id="orderDropdownToggle" role="button" tabindex="0">
+          <span class="hide-collapsed">Quiz-Reihenfolgen</span>
+          <svg class="dropdown-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+        <div class="dropdown-list" id="orderDropdownList"></div>
+      </div>
+
+      <!-- Dropdown-Menü: Themes & Effekte -->
+      <div class="dropdown-wrapper">
+        <div class="dropdown-header" id="themeDropdownToggle" role="button" tabindex="0">
+          <span class="hide-collapsed">Themes &amp; Effekte</span>
+          <svg class="dropdown-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+        <div class="dropdown-list" id="themeDropdownList"></div>
+      </div>
+    </div>
+
+    <!-- Untere Sidebar-Buttons -->
+    <div class="sidebar-footer">
+      <button type="button" class="nav-item" id="sidebarSettingsBtn">
+        <span class="nav-item-left">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span class="hide-collapsed">Einstellungen</span>
+        </span>
+      </button>
+
+      <button type="button" class="nav-item" id="sidebarHelpBtn">
+        <span class="nav-item-left">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <span class="hide-collapsed">Notenschlüssel &amp; Hilfe</span>
+        </span>
+      </button>
+
+      <button type="button" class="nav-item" id="sidebarResetBtn">
+        <span class="nav-item-left">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          <span class="hide-collapsed">Quiz zurücksetzen</span>
+        </span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN APPLICATION SHELL ================= -->
+  <div class="app-shell">
+    <!-- Top-Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" title="Menü öffnen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <div class="search-box">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Fragen oder Code durchsuchen..." autocomplete="off" />
+          <span class="search-kbd">Strg+K</span>
+          <div class="search-results-dropdown" id="searchDropdown"></div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <!-- Theme-Schnellwechsler Popover -->
+        <div class="theme-popover-wrap" id="themePopoverWrap">
+          <button type="button" class="topbar-pill-btn" id="topbarThemeBtn" title="Theme & Hintergrundeffekt wechseln">
+            <span id="topbarThemeIcon">🌌</span>
+            <span id="topbarThemeName">Standard</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="theme-popover-menu" id="themePopoverMenu"></div>
+        </div>
+
+        <!-- Direkter Notenschlüssel-Button -->
+        <button type="button" class="topbar-pill-btn" id="topbarGradeBtn" title="Notenschlüssel (1–6) öffnen">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <span>Notenschlüssel</span>
+        </button>
+
+        <!-- Status / Benachrichtigungs-Button -->
+        <button type="button" class="icon-btn" id="topbarStatusBtn" title="Fortschritt & Shortcuts anzeigen">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+        </button>
+
+        <!-- Einstellungs-Zahnrad -->
+        <button type="button" class="icon-btn" id="topbarSettingsBtn" title="Quiz-Einstellungen">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+
+        <div class="profile-chip">
+          <div class="avatar">A31</div>
+          <div class="profile-info">
+            <span class="profile-name">AIF 31 Schüler</span>
+            <span class="profile-sub">LINQ to XML Kurs</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Workspace -->
+    <main class="workspace">
+      <!-- Persistent Course Header -->
+      <div class="course-header">
+        <div>
+          <h1 class="course-title">Kurs: C# LINQ to XML</h1>
+          <div class="course-meta">
+            <span>Reihenfolge:</span>
+            <span class="mode-pill" id="activeModeLabel">Wird geladen...</span>
+            <span>• Theme:</span>
+            <span class="mode-pill" id="activeThemePill">🌌 Standard</span>
+            <span id="headerSubCount">• Frage 1 von 54</span>
+          </div>
+        </div>
+
+        <!-- Timer Ring (Klick pausiert/startet Timer) -->
+        <div class="timer-box" id="timerBoxBtn" title="Klicken zum Pausieren / Fortsetzen des Timers">
+          <div class="timer-label">
+            <span id="timerStateText">Verbleibende Zeit</span>
+            <strong id="elapsedLabel">Verstrichen: 00:00</strong>
+          </div>
+          <div class="timer-ring-wrap">
+            <svg width="54" height="54" viewBox="0 0 58 58">
+              <circle cx="29" cy="29" r="24" fill="none" stroke="var(--border-subtle)" stroke-width="4.5"></circle>
+              <circle id="timerCircle" cx="29" cy="29" r="24" fill="none" stroke="#22c55e" stroke-width="4.5"
+                stroke-dasharray="150.8" stroke-dashoffset="0" stroke-linecap="round"></circle>
+            </svg>
+            <span class="timer-text" id="timerText">35:00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= VIEW 1: ACTIVE QUIZ ================= -->
+      <section class="view-section active" id="quizView">
+        <div class="quiz-layout">
+          <!-- Mittlere Fragen-Spalte -->
+          <div class="center-column">
+            <div class="card">
+              <div class="question-topic-tag" id="questionTopic">Aufgabe 1 – Dokument erstellen</div>
+              <div class="question-heading">
+                <span id="questionNumberHeading">Frage 1 von 54</span>
+                <span style="font-size: 12px; color: var(--text-muted); font-weight: 500;" id="questionOriginalId">Original #1</span>
+              </div>
+              <p class="question-text" id="questionText">Fragetext wird geladen...</p>
+              <pre class="code-block" id="questionCodeWrap" style="display:none;"><span class="code-lang-badge">C#</span><code id="questionCode"></code></pre>
+            </div>
+
+            <!-- Antwortoptionen -->
+            <div class="card">
+              <div class="options-list" id="optionsContainer"></div>
+              <div class="explanation-box" id="explanationBox"></div>
+            </div>
+
+            <!-- Untere Navigation: Zurück / Weiter -->
+            <div class="nav-controls">
+              <button type="button" class="btn btn-white" id="prevBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                Zurück
+              </button>
+              <button type="button" class="btn btn-blue" id="nextBtn">
+                Weiter
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Rechte Spalte: Fragen-Grid & Aktionen -->
+          <aside class="right-column">
+            <div class="navigator-card">
+              <div class="nav-card-header">
+                <span class="nav-card-title" id="gridCounterTitle">Frage 1 / 54</span>
+                <button type="button" class="help-link" id="openNeedHelpBtn" title="Tipp & Hinweise zur aktuellen Frage">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                  </svg>
+                  Need Help
+                </button>
+              </div>
+
+              <div class="question-grid" id="questionGrid"></div>
+
+              <div class="grid-legend">
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--accent-blue)"></span>Aktiv</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--green)"></span>Richtig</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--red)"></span>Falsch</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:var(--amber)"></span>Markiert</span>
+              </div>
+
+              <button type="button" class="flag-btn" id="flagQuestionBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                  <line x1="4" y1="22" x2="4" y2="15"></line>
+                </svg>
+                <span id="flagBtnLabel">Frage markieren (Flag)</span>
+              </button>
+            </div>
+
+            <div class="action-stack">
+              <button type="button" class="btn btn-white" id="saveProgressBtn">Fortschritt speichern</button>
+              <button type="button" class="btn btn-blue" id="evaluateBtn">Quiz auswerten</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ================= VIEW 2: AUSWERTUNG & NOTENSCHLÜSSEL ================= -->
+      <section class="view-section" id="evalView">
+        <div class="stats-grid" id="dashboardStats"></div>
+
+        <div class="card" style="margin-bottom: 20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+            <div>
+              <h2 style="font-size: 16.5px;">Notenschlüssel (1 – 6)</h2>
+              <p style="font-size: 13px; color: var(--text-secondary);">Deine aktuell erreichte Note ist farblich hervorgehoben.</p>
+            </div>
+            <button type="button" class="btn btn-blue" id="backToQuizFromEvalBtn">Zurück zum Quiz</button>
+          </div>
+          <table class="grade-table" id="evalGradeTable">
+            <thead>
+              <tr>
+                <th>Note</th>
+                <th>Bewertung</th>
+                <th>Anteil richtig</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-grade="1"><td>Note 1</td><td>Sehr gut</td><td>ab 92 %</td></tr>
+              <tr data-grade="2"><td>Note 2</td><td>Gut</td><td>ab 81 %</td></tr>
+              <tr data-grade="3"><td>Note 3</td><td>Befriedigend</td><td>ab 67 %</td></tr>
+              <tr data-grade="4"><td>Note 4</td><td>Ausreichend</td><td>ab 50 %</td></tr>
+              <tr data-grade="5"><td>Note 5</td><td>Mangelhaft</td><td>ab 30 %</td></tr>
+              <tr data-grade="6"><td>Note 6</td><td>Ungenügend</td><td>unter 30 %</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card" style="margin-bottom: 20px;">
+          <h2 style="font-size: 16px; margin-bottom: 12px;">Fortschritt nach Themengebiet</h2>
+          <div id="topicBreakdown"></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+            <h2 style="font-size: 16px;">Einzelübersicht aller Fragen</h2>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-white" style="padding:7px 12px; font-size:12px;" id="filterAllReviewBtn">Alle (54)</button>
+              <button type="button" class="btn btn-blue" style="padding:7px 12px; font-size:12px;" id="filterWrongReviewBtn">Nur falsche / offene</button>
+            </div>
+          </div>
+          <div id="evalReviewList"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= UNIVERSAL MODAL ================= -->
+  <div class="modal-backdrop" id="infoModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Titel</h3>
+        <button type="button" class="icon-btn" id="closeModalBtn" title="Schließen">✕</button>
+      </div>
+      <div id="modalBody"></div>
+      <div style="margin-top: 20px; display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;" id="modalFooterActions">
+        <button type="button" class="btn btn-white" id="modalSecondaryBtn" style="display:none;">Aktion</button>
+        <button type="button" class="btn btn-blue" id="modalOkBtn">Schließen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =====================================================================
+       1. CODE-SNIPPETS & ALLE 54 ORIGINALFRAGEN (LINQ TO XML)
+       ===================================================================== */
+    const C1 = `doc = new XDocument(
+  new XDeclaration("1.0", "utf-8", null),
+  new XElement("Anwesenheitsliste",
+    new XElement("Schüler",
+      new XAttribute("Bereich", "ITA"),
+      new XElement("Name", "Fritz"))));
+doc.Save("anwesenheit.xml");`;
+
+    const C4 = `doc.Descendants("Schüler")
+   .Where(e => e.Attribute("Bereich").Value == "ITA");`;
+
+    const C6 = `doc.Element("Anwesenheitsliste").Add(
+  new XElement("Schüler",
+    new XAttribute("Bereich", "CTA"),
+    new XElement("Name", "Clara")));`;
+
+    const C8 = `doc.Descendants("Schüler")
+   .Where(s => s.Element("Name").Value == "Clara")
+   .Remove();`;
+
+    const C9 = `doc.Descendants("Schüler")
+   .Where(s => s.Element("Name").Value == "Fritz"
+            && s.Element("Nachname").Value == "Müller")
+   .First()
+   .Element("Klasse")
+   .Value = "AIF32";`;
+
+    const C10 = `XElement neuerFritz = new XElement("Schüler",
+   new XAttribute("Bereich", "ITA"),
+   new XElement("Name", "Fritz"),
+   new XElement("Nachname", "Müller"),
+   new XElement("Klasse", "AIF32"));
+doc.Descendants("Schüler")
+   .Where(s => s.Element("Name").Value == "Fritz")
+   .First()
+   .ReplaceWith(neuerFritz);`;
+
+    const QUESTIONS = [
+      {t:"Aufgabe 1 – Dokument erstellen",q:"Welche Klasse repräsentiert ein komplettes XML-Dokument in LINQ to XML?",a:["XmlNode","XDocument","XElement","XmlReader"],c:1,e:"XDocument steht für das gesamte Dokument (inkl. Deklaration). XElement ist ein einzelnes Element."},
+      {t:"Aufgabe 1 – Dokument erstellen",q:"Welcher Namespace muss für XDocument und XElement eingebunden werden?",a:["System.Xml.Linq","System.Linq.Xml","System.Data.Xml","System.IO.Xml"],c:0,e:"Die LINQ-to-XML-Klassen liegen in System.Xml.Linq."},
+      {t:"Aufgabe 1 – Dokument erstellen",q:"Wie wird im Code ein Attribut erzeugt?",code:C1,a:["new XElement(\"Bereich\", \"ITA\")","new XAttribute(\"Bereich\", \"ITA\")","new XValue(\"Bereich\", \"ITA\")","new XProperty(\"Bereich\", \"ITA\")"],c:1,e:"Attribute werden mit new XAttribute(Name, Wert) als Inhalt des Elements übergeben."},
+      {t:"Aufgabe 1 – Dokument erstellen",q:"Was bewirkt doc.Save(\"anwesenheit.xml\")?",a:["Es lädt die Datei in den Speicher.","Es schreibt das XDocument in die Datei anwesenheit.xml.","Es validiert das Dokument.","Es löscht die Datei."],c:1,e:"Save schreibt den XML-Baum aus dem Speicher in eine Datei."},
+      {t:"Aufgabe 1 – Dokument erstellen",q:"Wofür steht new XDeclaration(\"1.0\", \"utf-8\", null)?",a:["Für das Wurzelelement","Für die XML-Deklaration (Version, Kodierung, standalone)","Für einen Kommentar","Für ein Attribut"],c:1,e:"Die Deklaration steht ganz oben: <?xml version=\"1.0\" encoding=\"utf-8\"?>."},
+      {t:"Aufgabe 1 – Dokument erstellen",q:"Wie viele Wurzelelemente darf ein XDocument haben?",a:["Beliebig viele","Genau eines","Keines","Mindestens zwei"],c:1,e:"Ein wohlgeformtes XML-Dokument hat genau ein Wurzelelement (hier Anwesenheitsliste)."},
+      {t:"Aufgabe 2 – Laden und Ausgeben",q:"Wie lädt man die Datei anwesenheit.xml?",a:["new XDocument(\"anwesenheit.xml\")","XDocument.Load(\"anwesenheit.xml\")","XDocument.Open(\"anwesenheit.xml\")","XElement.Read(\"anwesenheit.xml\")"],c:1,e:"XDocument.Load ist eine statische Methode und gibt ein XDocument zurück."},
+      {t:"Aufgabe 2 – Laden und Ausgeben",q:"Was gibt Console.WriteLine(doc) aus?",a:["Nur den Typnamen","Das XML als formatierten Text","Nur die Textwerte","Die Anzahl der Elemente"],c:1,e:"ToString() von XDocument liefert den XML-Text. Beachte: Die XML-Deklaration erscheint dabei nicht."},
+      {t:"Aufgabe 2 – Laden und Ausgeben",q:"Wo sucht XDocument.Load(\"anwesenheit.xml\") die Datei bei einem relativen Pfad?",a:["Im Windows-Ordner","Im aktuellen Arbeitsverzeichnis (meist bin\\Debug\\...)","Immer auf dem Desktop","Im Projektordner von Visual Studio, nie anders"],c:1,e:"Relative Pfade beziehen sich auf das Arbeitsverzeichnis, bei Visual Studio meist der Ausgabeordner bin\\Debug."},
+      {t:"Aufgabe 3a – Elements und Descendants",q:"Was liefert doc.Element(\"Anwesenheitsliste\").Elements(\"Schüler\")?",a:["Alle Schüler-Elemente im ganzen Dokument, egal wie tief","Nur die direkten Kindelemente Schüler der Anwesenheitsliste","Nur das erste Schüler-Element","Alle Attribute der Schüler"],c:1,e:"Elements() liefert nur die direkten Kinder."},
+      {t:"Aufgabe 3a – Elements und Descendants",q:"Was liefert doc.Descendants(\"Schüler\")?",a:["Nur direkte Kinder des Dokuments","Alle Schüler-Elemente auf jeder Ebene unterhalb des Dokuments","Nur das letzte Element","Nur Elemente mit Attributen"],c:1,e:"Descendants() durchsucht den gesamten Teilbaum, also Kinder, Enkel usw."},
+      {t:"Aufgabe 3a – Elements und Descendants",q:"Was gibt e.Value bei einem Schüler-Element aus?",a:["Nur den Namen","Die aneinandergehängten Textinhalte aller Kindelemente, z. B. FritzMüllerAIF31","Die Attribute","Nichts"],c:1,e:"Value eines Elements ist die Verkettung aller enthaltenen Texte ohne Trennzeichen."},
+      {t:"Aufgabe 3a – Elements und Descendants",q:"Warum ist doc.Elements(\"Schüler\") (ohne Element(\"Anwesenheitsliste\")) hier leer?",a:["Weil Schüler ein Umlaut enthält","Weil die direkten Kinder des XDocument nur das Wurzelelement Anwesenheitsliste sind","Weil die Datei nicht geladen wurde","Weil Elements nur Attribute findet"],c:1,e:"Das Dokument hat nur ein direktes Kind, die Wurzel. Schüler liegt eine Ebene tiefer."},
+      {t:"Aufgabe 3a – Elements und Descendants",q:"Welchen Rückgabetyp haben Elements() und Descendants()?",a:["XElement","IEnumerable<XElement>","string","XDocument"],c:1,e:"Beide liefern eine Sequenz von XElement-Objekten."},
+      {t:"Aufgabe 3b – Kindelement lesen",q:"Wie liest man die Klasse eines Schülers (Variable schueler)?",a:["schueler.Attribute(\"Klasse\").Value","schueler.Element(\"Klasse\").Value","schueler.Elements(\"Klasse\")","schueler.Klasse"],c:1,e:"Klasse ist ein Kindelement, also Element(\"Klasse\"). Attribute() ist nur für Attribute."},
+      {t:"Aufgabe 3b – Kindelement lesen",q:"Was ist der Unterschied zwischen Element(\"X\") und Elements(\"X\")?",a:["Kein Unterschied","Element liefert das erste passende Kind (oder null), Elements alle passenden Kinder","Element liefert alle, Elements nur eines","Element sucht rekursiv, Elements nicht"],c:1,e:"Element gibt ein einzelnes XElement oder null zurück. Elements gibt eine Sequenz zurück."},
+      {t:"Aufgabe 3b – Kindelement lesen",q:"doc.Descendants(\"Klasse\") liefert bei 3 Schülern, die je eine Klasse haben, wie viele Elemente?",a:["1","3","0","6"],c:1,e:"Für jedes Klasse-Element ein Treffer, also 3."},
+      {t:"Aufgabe 3b – Kindelement lesen",q:"Was passiert bei s.Element(\"Mittelname\").Value, wenn es dieses Kindelement nicht gibt?",a:["Es wird ein leerer String geliefert","Eine NullReferenceException","Es wird automatisch angelegt","Eine FormatException"],c:1,e:"Element liefert null. Der Zugriff auf .Value von null löst eine NullReferenceException aus."},
+      {t:"Aufgabe 4 – Filtern nach Attribut",q:"Was macht dieser Code?",code:C4,a:["Er liefert alle Schüler mit Bereich ITA","Er löscht alle ITA-Schüler","Er liefert alle Schüler außer ITA","Er ändert den Bereich auf ITA"],c:0,e:"Where filtert die Sequenz nach der Bedingung. Hier bleibt jeder Schüler mit Attribut Bereich == ITA."},
+      {t:"Aufgabe 4 – Filtern nach Attribut",q:"Wie greift man auf den Wert eines Attributs zu?",a:["e.Element(\"Bereich\").Value","e.Attribute(\"Bereich\").Value","e.Attributes[\"Bereich\"]","e.GetAttr(\"Bereich\")"],c:1,e:"Attribute(\"Name\") liefert das XAttribute, Value den Inhalt."},
+      {t:"Aufgabe 4 – Filtern nach Attribut",q:"Welche Schreibweise von Where ist ein Lambda-Ausdruck?",a:["Where(e = e.Name)","Where(e => e.Attribute(\"Bereich\").Value == \"ITA\")","Where e.Attribute == ITA","Where{e: ...}"],c:1,e:"Lambda-Ausdrücke haben die Form Parameter => Ausdruck."},
+      {t:"Aufgabe 4 – Filtern nach Attribut",q:"Was ist das Ergebnis von Where bei den Beispieldaten (Fritz ITA, Klaus ITA, Ilse CTA) mit Bereich == \"CTA\"?",a:["Fritz und Klaus","Nur Ilse","Alle drei","Keiner"],c:1,e:"Nur Ilse hat den Bereich CTA."},
+      {t:"Aufgabe 4 – Filtern nach Attribut",q:"Warum ist der Vergleich mit \"ita\" statt \"ITA\" kritisch?",a:["C# ignoriert die Schreibweise","String-Vergleiche mit == sind standardmäßig case-sensitiv","XML erlaubt nur Großbuchstaben","Es gibt keinen Unterschied"],c:1,e:"\"ita\" ist ungleich \"ITA\"."},
+      {t:"Aufgabe 5 – Mehrere Bedingungen",q:"Wie verknüpft man im Where zwei Bedingungen mit UND?",a:["&&","||","&","and"],c:0,e:"&& ist das logische UND in C#. || ist ODER."},
+      {t:"Aufgabe 5 – Mehrere Bedingungen",q:"Du suchst die Klasse von Fritz Müller. Welcher Ausdruck ist richtig?",a:["Where(e => e.Element(\"Name\").Value == \"Fritz\" && e.Element(\"Nachname\").Value == \"Müller\")","Where(e => e.Attribute(\"Name\").Value == \"Fritz\")","Where(e => e.Value == \"Fritz\")","Where(\"Fritz Müller\")"],c:0,e:"Name und Nachname sind Kindelemente, daher Element(...) und &&."},
+      {t:"Aufgabe 5 – Mehrere Bedingungen",q:"Warum reicht der Filter nur nach Name == \"Fritz\" in der Praxis oft nicht?",a:["Weil es mehrere Personen mit gleichem Vornamen geben kann","Weil Name ein Attribut ist","Weil Where nur mit Zahlen geht","Weil Fritz zu kurz ist"],c:0,e:"Mehrere Treffer sind möglich. Eine zusätzliche Bedingung wie Nachname macht die Suche eindeutiger."},
+      {t:"Aufgabe 5 – Mehrere Bedingungen",q:"Wie liest man nach dem Filter die Klasse im foreach aus?",a:["Console.WriteLine(e.Element(\"Klasse\").Value);","Console.WriteLine(e.Klasse);","Console.WriteLine(e.Attribute(\"Klasse\"));","Console.WriteLine(e.Elements);"],c:0,e:"Klasse ist ein Kindelement: e.Element(\"Klasse\").Value."},
+      {t:"Aufgabe 6 – Element hinzufügen",q:"Was bewirkt der Code?",code:C6,a:["Er fügt einen neuen Schüler am Ende der Anwesenheitsliste ein","Er fügt ihn am Anfang ein","Er ersetzt den ersten Schüler","Er speichert die Datei"],c:0,e:"Add hängt den neuen Inhalt ans Ende der Kinder des Elements an."},
+      {t:"Aufgabe 6 – Element hinzufügen",q:"Wird die Datei durch doc.Add(...) automatisch gespeichert?",a:["Ja, sofort","Nein, erst nach doc.Save(...)","Nur bei Programmende","Nur bei Console.WriteLine"],c:1,e:"Alle Änderungen betreffen zunächst nur den Baum im Speicher."},
+      {t:"Aufgabe 6b – Add an Schüler",q:"Wo landet ZweiterVorname bei .First().Add(new XElement(\"ZweiterVorname\", \"Isodore\"))?",a:["Direkt nach Name","Als letztes Kind im Schüler-Element (nach Klasse)","Als erstes Kind","Als Attribut"],c:1,e:"Add hängt am Ende an, also nach Klasse."},
+      {t:"Aufgabe 6c – AddAfterSelf",q:"Was bewirkt .Element(\"Name\").AddAfterSelf(new XElement(\"ZweiterVorname\", \"Isodore\"))?",a:["Neues Element als Kind von Name","Neues Element direkt nach Name auf gleicher Ebene","Neues Element vor Name","Ersetzt Name"],c:1,e:"AddAfterSelf fügt ein Geschwisterelement direkt hinter dem aktuellen ein."},
+      {t:"Aufgabe 6d – AddBeforeSelf",q:"Wo steht ZweiterVorname nach .Element(\"Nachname\").AddBeforeSelf(...)?",a:["Nach Nachname","Zwischen Name und Nachname","Vor Name","Nach Klasse"],c:1,e:"AddBeforeSelf fügt direkt vor Nachname ein, also nach Name."},
+      {t:"Aufgabe 6 – Add / AddAfterSelf",q:"Welche Aussage über Add und AddAfterSelf stimmt?",a:["Add fügt als Kind ein, AddAfterSelf als Geschwister","Beide fügen als Kind ein","Add fügt als Geschwister ein, AddAfterSelf als Kind","Beide sind identisch"],c:0,e:"Add: Kind (am Ende). AddAfterSelf/AddBeforeSelf: Geschwister vor oder nach dem Element."},
+      {t:"Aufgabe 6 – Add / AddAfterSelf",q:"Warum steht vor Add bei Aufgabe 6b ein First()?",a:["Add kann nur auf einem einzelnen XElement aufgerufen werden, nicht auf einer Sequenz","First sortiert","First speichert","Das ist überflüssig"],c:0,e:"Where liefert eine Sequenz. Mit First() wird ein einzelnes Element ausgewählt."},
+      {t:"Aufgabe 7 – Schüler an bestimmter Stelle einfügen",q:"Lucas soll direkt hinter dem Schüler der Klasse AIF21 eingefügt werden. Welche Methode?",a:["Add","AddAfterSelf","AddFirst","ReplaceWith"],c:1,e:"AddAfterSelf, aufgerufen auf dem Schüler-Element mit Klasse AIF21."},
+      {t:"Aufgabe 7 – Schüler an bestimmter Stelle einfügen",q:"Warum wird bei Aufgabe 7 auf dem Schüler-Element und nicht auf der Anwesenheitsliste aufgerufen?",a:["AddAfterSelf fügt relativ zum aufrufenden Element ein, als Geschwister","Weil die Anwesenheitsliste kein Element ist","Weil Descendants das erfordert","Weil sonst ein Kompilierfehler entsteht"],c:0,e:"AddAfterSelf nutzt die Position des aufrufenden Elements. Hier soll Lucas Nachbar des Schülers sein."},
+      {t:"Aufgabe 7 – Schüler an bestimmter Stelle einfügen",q:"Welche Reihenfolge ergibt sich: Fritz (AIF31), Klaus (AIF21), Ilse (ACF11) und danach Lucas hinter AIF21?",a:["Fritz, Klaus, Lucas, Ilse","Lucas, Fritz, Klaus, Ilse","Fritz, Klaus, Ilse, Lucas","Fritz, Lucas, Klaus, Ilse"],c:0,e:"Lucas steht direkt nach Klaus."},
+      {t:"Aufgabe 7 – Schüler an bestimmter Stelle einfügen",q:"Mit welcher Methode könnte man einen Schüler als allerersten Eintrag einfügen?",a:["doc.Element(\"Anwesenheitsliste\").AddFirst(...)","doc.AddAfterSelf(...)","doc.Remove(...)","doc.Save(...)"],c:0,e:"AddFirst fügt als erstes Kind ein."},
+      {t:"Aufgabe 8 – Löschen",q:"Was bewirkt der Code?",code:C8,a:["Er löscht alle Schüler mit Name Clara aus dem Baum im Speicher","Er löscht die Datei","Er löscht nur das Element Name","Er löscht das ganze Dokument"],c:0,e:"Remove() auf einer Sequenz entfernt alle Elemente aus ihrem Elternknoten. Gespeichert wird erst mit Save."},
+      {t:"Aufgabe 8 – Löschen",q:"Warum braucht Remove() hier kein First()?",a:["Remove gibt es auch als Erweiterungsmethode für IEnumerable<XElement>","Weil Where nur ein Element liefert","Weil First verboten ist","Weil Remove nur Attribute löscht"],c:0,e:"Remove() existiert für einzelne Knoten und für Sequenzen (Extensions.Remove)."},
+      {t:"Aufgabe 8 – Löschen",q:"Warum filtert man in Aufgabe 8 nach Name, Nachname und Klasse?",a:["Damit nur die gewünschte Person gelöscht wird und nicht versehentlich weitere","Weil sonst ein Fehler beim Kompilieren kommt","Weil Remove sonst nicht klappt","Damit die Datei kleiner wird"],c:0,e:"Je genauer der Filter, desto geringer die Gefahr, ungewollt Daten zu löschen."},
+      {t:"Aufgabe 8 – Löschen",q:"Was passiert, wenn kein Element zum Filter passt?",a:["Es wird nichts gelöscht, es entsteht kein Fehler","Eine Exception","Das erste Element wird gelöscht","Alles wird gelöscht"],c:0,e:"Eine leere Sequenz zu entfernen ist wirkungslos."},
+      {t:"Aufgabe 8 – Löschen",q:"Welche Methode entfernt nur ein einzelnes Element, das du bereits in der Variable e hast?",a:["e.Remove()","e.Delete()","doc.Drop(e)","e.Clear()"],c:0,e:"XElement.Remove() löscht das Element aus seinem Elternknoten."},
+      {t:"Aufgabe 9 – Wert ändern",q:"Was bewirkt dieser Code?",code:C9,a:["Er fügt ein neues Element Klasse hinzu","Er ändert den Textinhalt von Klasse bei Fritz Müller auf AIF32","Er ersetzt den ganzen Schüler-Knoten","Er löscht das Element Klasse"],c:1,e:"Value ist schreibbar. Das Element bleibt im Baum, nur der Inhalt ändert sich."},
+      {t:"Aufgabe 9 – Wert ändern",q:"Warum ist .First() im Code nötig?",a:["Ohne First wird die Datei nicht geladen","Where liefert eine Sequenz. Mit First() wird ein einzelnes Element ausgewählt, auf dem man Element(\"Klasse\") aufrufen kann","First sortiert","First speichert das Dokument"],c:1,e:"Element() ist eine Methode von XElement, nicht von IEnumerable<XElement>."},
+      {t:"Aufgabe 9 – Wert ändern",q:"Du hast Value geändert, aber in anwesenheit.xml steht noch die alte Klasse. Warum?",a:["Value funktioniert bei Elementen nicht","Die Änderung betrifft nur das XDocument im Speicher. Man muss doc.Save(...) aufrufen","Load überschreibt die Datei immer","Die Klasse darf man nicht ändern"],c:1,e:"Ohne Save bleibt die Datei unverändert."},
+      {t:"Aufgabe 9 – Wert ändern",q:"Was passiert, wenn es keinen Schüler Fritz Müller gibt?",a:["Nichts","Eine leere Klasse wird gesetzt","First() wirft eine InvalidOperationException","Ein neuer Schüler wird angelegt"],c:2,e:"First() auf einer leeren Sequenz löst eine Exception aus. FirstOrDefault() liefert stattdessen null."},
+      {t:"Aufgabe 9 – Wert ändern",q:"Welche Alternative ändert den Wert ebenfalls?",a:["element.SetValue(\"AIF32\")","element.Replace(\"AIF32\")","element.Update(\"AIF32\")","element.Change(\"AIF32\")"],c:0,e:"SetValue(object) setzt den Inhalt des Elements, ebenso wie die Zuweisung an Value."},
+      {t:"Aufgabe 10 – Ersetzen",q:"Was macht ReplaceWith(neuerFritz)?",code:C10,a:["Es hängt neuerFritz am Ende an","Es entfernt den gefundenen Schüler-Knoten und setzt neuerFritz an dieselbe Stelle","Es ändert nur den Wert des ersten Kindelements","Es kopiert die Attribute des alten Knotens automatisch"],c:1,e:"ReplaceWith tauscht den Knoten an gleicher Position im Baum aus."},
+      {t:"Aufgabe 10 – Ersetzen",q:"Was unterscheidet Aufgabe 10 von Aufgabe 9?",a:["Nichts","Aufgabe 9 ändert den Inhalt eines Kindelements, Aufgabe 10 ersetzt den gesamten Knoten samt Attributen und Kindern","Aufgabe 10 löscht die Datei","Aufgabe 9 ersetzt den Knoten"],c:1,e:"Wert ändern ist gezielt und klein, ReplaceWith ersetzt die gesamte Struktur."},
+      {t:"Aufgabe 10 – Ersetzen",q:"Der neue Knoten wird ohne XAttribute(\"Bereich\", \"ITA\") erstellt. Was folgt?",a:["Das Attribut bleibt erhalten","Das Attribut fehlt im neuen Knoten, ein späteres Attribute(\"Bereich\").Value würde eine NullReferenceException auslösen","C# ergänzt das Attribut automatisch","Es gibt einen Kompilierfehler"],c:1,e:"ReplaceWith übernimmt nichts vom alten Knoten."},
+      {t:"Aufgabe 10 – Ersetzen",q:"Warum steht vor ReplaceWith ein First()?",a:["ReplaceWith wird auf einem einzelnen Knoten aufgerufen, nicht auf einer Sequenz","Sonst wird nicht gespeichert","First ändert den Wert","Where geht sonst nicht"],c:0,e:"Where liefert eine Sequenz, daher zuerst ein Element auswählen."},
+      {t:"Aufgabe 10 – Ersetzen",q:"Welche Aussage zu Remove() und ReplaceWith() stimmt?",a:["Sie sind identisch","Remove() löscht den Knoten, ReplaceWith() löscht ihn und fügt an derselben Stelle einen neuen ein","ReplaceWith() hängt immer am Ende an","Remove() ersetzt durch einen leeren Knoten"],c:1,e:"ReplaceWith behält die Position, Remove entfernt ersatzlos."},
+      {t:"Aufgabe 10 – Ersetzen",q:"Wann nutzt du besser ReplaceWith statt .Value = ... ?",a:["Wenn nur ein Textwert geändert wird","Wenn mehrere Teile (Attribute und Kindelemente) gleichzeitig neu gesetzt werden sollen","Wenn die Datei gelöscht werden soll","Nie"],c:1,e:"Bei Änderungen an der Struktur ist ReplaceWith praktischer."}
+    ];
+
+    /* =====================================================================
+       2. QUIZ-REIHENFOLGEN (EINE WIRD BEIM START ZUFÄLLIG AUSGEWÄHLT)
+       ===================================================================== */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    const ORDER_MODES = [
+      {
+        id: 'random',
+        name: 'Zufällige Reihenfolge',
+        icon: '🎲',
+        build: (list) => shuffleArray(list)
+      },
+      {
+        id: 'chronological',
+        name: 'Chronologisch (1–54)',
+        icon: '📋',
+        build: (list) => [...list]
+      },
+      {
+        id: 'reverse',
+        name: 'Umgekehrt (54–1)',
+        icon: '🔄',
+        build: (list) => [...list].reverse()
+      },
+      {
+        id: 'topic_shuffle',
+        name: 'Zufällige Themenblöcke',
+        icon: '🧩',
+        build: (list) => {
+          const groups = new Map();
+          list.forEach(q => {
+            if (!groups.has(q.t)) groups.set(q.t, []);
+            groups.get(q.t).push(q);
+          });
+          const shuffledTopics = shuffleArray(Array.from(groups.keys()));
+          return shuffledTopics.flatMap(t => shuffleArray(groups.get(t)));
+        }
+      },
+      {
+        id: 'code_first',
+        name: 'Code-Fokus zuerst',
+        icon: '💻',
+        build: (list) => {
+          const withCode = list.filter(q => Boolean(q.code));
+          const withoutCode = list.filter(q => !q.code);
+          return [...withCode, ...withoutCode];
+        }
+      },
+      {
+        id: 'theory_only',
+        name: 'Nur Theorie (ohne Code)',
+        icon: '📖',
+        build: (list) => list.filter(q => !q.code)
+      }
+    ];
+
+    /* =====================================================================
+       3. 8 VISUELLE THEMES & EFFEKTE
+       ===================================================================== */
+    const THEMES = [
+      { id: 'standard', name: 'Standard (Midnight)', short: 'Standard', icon: '🌌', swatch: '#0a66c2', hint: 'Klassisches dunkles Dashboard mit Ambient-Glow' },
+      { id: 'sakura', name: 'Sakura (Kirschblüte)', short: 'Sakura', icon: '🌸', swatch: '#f48fb1', hint: 'Linksklick-Schweif & Rechtsklick-Blütenwirbel' },
+      { id: 'raindrop', name: 'Raindrop (Regen)', short: 'Raindrop', icon: '🌧️', swatch: '#38bdf8', hint: 'Schräger Regen & Wasser-Ripples' },
+      { id: 'nebel', name: 'Nebel (Mystic Fog)', short: 'Nebel', icon: '🌫️', swatch: '#34d399', hint: 'Sanfte Nebelschwaden reagieren auf den Cursor' },
+      { id: 'lichterschweif', name: 'Lichterschweif', short: 'Lichterschweif', icon: '✨', swatch: '#fbbf24', hint: 'Pulsierende Glühwürmchen & Neon-Maus-Schweif' },
+      { id: 'matrix', name: 'Cyberpunk Matrix', short: 'Matrix', icon: '💻', swatch: '#22c55e', hint: 'Fallender C#- & LINQ-to-XML-Code-Regen' },
+      { id: 'aurora', name: 'Aurora Borealis', short: 'Aurora', icon: '🌠', swatch: '#2dd4bf', hint: 'Schwingende arktische Polarlichter' },
+      { id: 'cosmos', name: 'Sternenstaub (Kosmos)', short: 'Sternenstaub', icon: '🪐', swatch: '#c084fc', hint: 'Funkelnde Sterne & Gravitations-Anziehung' }
+    ];
+
+    /* =====================================================================
+       4. ANWENDUNGSZUSTAND
+       ===================================================================== */
+    let activeThemeId = 'standard';
+    let activeOrderId = null;
+    let initialRandomOrderId = null;
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = [];
+    let flaggedQuestions = [];
+
+    // Einstellungen
+    let settings = {
+      instantFeedback: true,
+      timerMinutes: 35
+    };
+
+    // Timer
+    let totalSeconds = 35 * 60;
+    let secondsRemaining = totalSeconds;
+    let timerPaused = false;
+    let timerInterval = null;
+
+    /* =====================================================================
+       5. INITIALISIERUNG & REIHENFOLGE-LOGIK
+       ===================================================================== */
+    function initApp() {
+      // Gespeicherte Einstellungen / Theme laden
+      try {
+        const savedTheme = localStorage.getItem('linq_quiz_theme');
+        if (savedTheme && THEMES.some(t => t.id === savedTheme)) {
+          activeThemeId = savedTheme;
+        }
+        const savedSettings = JSON.parse(localStorage.getItem('linq_quiz_settings') || 'null');
+        if (savedSettings) {
+          settings.instantFeedback = savedSettings.instantFeedback !== false;
+          settings.timerMinutes = Number(savedSettings.timerMinutes) || 35;
+        }
+      } catch (e) {}
+
+      totalSeconds = settings.timerMinutes * 60;
+      secondsRemaining = totalSeconds;
+
+      applyTheme(activeThemeId, false);
+
+      // Beim Start zufällig eine Quiz-Reihenfolge auswählen
+      const randomIdx = Math.floor(Math.random() * ORDER_MODES.length);
+      initialRandomOrderId = ORDER_MODES[randomIdx].id;
+
+      startQuizWithMode(initialRandomOrderId, true);
+      startTimer();
+      bindEvents();
+      initCanvasEngine();
+    }
+
+    function startQuizWithMode(modeId, isInitialStart = false) {
+      const mode = ORDER_MODES.find(m => m.id === modeId) || ORDER_MODES[0];
+      activeOrderId = mode.id;
+
+      const indexedQuestions = QUESTIONS.map((q, idx) => ({ ...q, origIndex: idx + 1 }));
+      activeQuestions = mode.build(indexedQuestions);
+      currentIndex = 0;
+      userAnswers = new Array(activeQuestions.length).fill(null);
+      flaggedQuestions = new Array(activeQuestions.length).fill(false);
+
+      totalSeconds = settings.timerMinutes * 60;
+      secondsRemaining = totalSeconds;
+      timerPaused = false;
+      updateTimerDisplay();
+
+      renderOrderDropdown();
+      renderCurrentQuestion();
+      renderQuestionGrid();
+      updateHeaderAndBadges();
+      switchView('quizView');
+
+      if (isInitialStart) {
+        showToast(`🎲 Start-Zufall: "${mode.name}" (${activeQuestions.length} Fragen) geladen!`);
+      } else {
+        showToast(`${mode.icon} Reihenfolge "${mode.name}" gestartet (${activeQuestions.length} Fragen).`);
+      }
+    }
+
+    function renderOrderDropdown() {
+      const list = document.getElementById('orderDropdownList');
+      list.innerHTML = '';
+
+      ORDER_MODES.forEach(mode => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'order-item' + (mode.id === activeOrderId ? ' active' : '');
+        btn.title = mode.name;
+
+        const left = document.createElement('span');
+        left.className = 'order-item-left';
+        left.innerHTML = `<span>${mode.icon}</span><span class="order-title hide-collapsed">${mode.name}</span>`;
+        btn.appendChild(left);
+
+        if (mode.id === initialRandomOrderId) {
+          const badge = document.createElement('span');
+          badge.className = 'start-tag hide-collapsed';
+          badge.textContent = 'Start-Zufall';
+          btn.appendChild(badge);
+        }
+
+        btn.addEventListener('click', () => {
+          const answeredCount = userAnswers.filter(a => a !== null).length;
+          if (answeredCount > 0 && mode.id !== activeOrderId) {
+            openConfirmModal(
+              'Reihenfolge wechseln?',
+              `Du hast bereits ${answeredCount} Frage(n) beantwortet. Beim Wechsel zu „${mode.name}“ wird das Quiz neu gestartet. Fortfahren?`,
+              'Ja, wechseln',
+              () => startQuizWithMode(mode.id, false)
+            );
+          } else {
+            startQuizWithMode(mode.id, false);
+          }
+          document.getElementById('sidebar').classList.remove('mobile-open');
+        });
+
+        list.appendChild(btn);
+      });
+    }
+
+    /* =====================================================================
+       6. THEME-VERWALTUNG (SIDEBAR DROPDOWN & TOPBAR POPOVER)
+       ===================================================================== */
+    function applyTheme(themeId, notify = true) {
+      const theme = THEMES.find(t => t.id === themeId) || THEMES[0];
+      activeThemeId = theme.id;
+      document.body.setAttribute('data-theme', theme.id);
+      try { localStorage.setItem('linq_quiz_theme', theme.id); } catch (e) {}
+
+      document.getElementById('activeThemePill').textContent = `${theme.icon} ${theme.short}`;
+      document.getElementById('topbarThemeIcon').textContent = theme.icon;
+      document.getElementById('topbarThemeName').textContent = theme.short;
+
+      renderThemeMenus();
+      if (window.resetCanvasThemeState) {
+        window.resetCanvasThemeState(theme.id);
+      }
+
+      if (notify) {
+        showToast(`${theme.icon} Theme "${theme.name}" aktiviert`);
+      }
+    }
+
+    function renderThemeMenus() {
+      const sidebarList = document.getElementById('themeDropdownList');
+      const popoverMenu = document.getElementById('themePopoverMenu');
+      sidebarList.innerHTML = '';
+      popoverMenu.innerHTML = '';
+
+      THEMES.forEach(t => {
+        // 1. Sidebar Button
+        const sbBtn = document.createElement('button');
+        sbBtn.type = 'button';
+        sbBtn.className = 'order-item' + (t.id === activeThemeId ? ' active' : '');
+        sbBtn.title = `${t.name}: ${t.hint}`;
+        sbBtn.innerHTML = `
+          <span class="order-item-left">
+            <span>${t.icon}</span>
+            <span class="order-title hide-collapsed">${t.name}</span>
+          </span>
+          <span class="theme-swatch-dot hide-collapsed" style="background:${t.swatch}"></span>
+        `;
+        sbBtn.addEventListener('click', () => {
+          applyTheme(t.id, true);
+          document.getElementById('sidebar').classList.remove('mobile-open');
+        });
+        sidebarList.appendChild(sbBtn);
+
+        // 2. Topbar Popover Button
+        const popBtn = document.createElement('button');
+        popBtn.type = 'button';
+        popBtn.className = 'order-item' + (t.id === activeThemeId ? ' active' : '');
+        popBtn.innerHTML = `
+          <span class="order-item-left">
+            <span>${t.icon}</span>
+            <span class="order-title">${t.name}</span>
+          </span>
+          <span class="theme-swatch-dot" style="background:${t.swatch}"></span>
+        `;
+        popBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          applyTheme(t.id, true);
+          popoverMenu.classList.remove('open');
+        });
+        popoverMenu.appendChild(popBtn);
+      });
+    }
+
+    /* =====================================================================
+       7. FRAGE & ANTWORTEN RENDERN
+       ===================================================================== */
+    function highlightCSharp(code) {
+      let escaped = code
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+      escaped = escaped.replace(/(&quot;.*?&quot;|".*?")/g, '<span class="tok-str">$1</span>');
+      escaped = escaped.replace(/\b(new|null|var|foreach|in|return)\b/g, '<span class="tok-kw">$1</span>');
+      escaped = escaped.replace(/\b(XDocument|XElement|XAttribute|XDeclaration|Console)\b/g, '<span class="tok-type">$1</span>');
+      return escaped;
+    }
+
+    function renderCurrentQuestion() {
+      const q = activeQuestions[currentIndex];
+      const total = activeQuestions.length;
+      const chosen = userAnswers[currentIndex];
+      const isAnswered = chosen !== null;
+
+      document.getElementById('questionTopic').textContent = q.t;
+      document.getElementById('questionNumberHeading').textContent = `Frage ${currentIndex + 1} von ${total}`;
+      document.getElementById('questionOriginalId').textContent = `Original-Frage #${q.origIndex}`;
+      document.getElementById('questionText').textContent = q.q;
+
+      const codeWrap = document.getElementById('questionCodeWrap');
+      const codeEl = document.getElementById('questionCode');
+      if (q.code) {
+        codeWrap.style.display = 'block';
+        codeEl.innerHTML = highlightCSharp(q.code);
+      } else {
+        codeWrap.style.display = 'none';
+        codeEl.textContent = '';
+      }
+
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      q.a.forEach((answerText, optIndex) => {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'option-row';
+
+        if (isAnswered) {
+          if (settings.instantFeedback) {
+            row.classList.add('locked');
+            if (optIndex === q.c) {
+              row.classList.add('correct');
+            } else if (optIndex === chosen) {
+              row.classList.add('wrong');
+            }
+          } else {
+            if (optIndex === chosen) {
+              row.classList.add('selected-neutral');
+            }
+          }
+        }
+
+        const badge = document.createElement('span');
+        badge.className = 'option-badge';
+        badge.textContent = letters[optIndex];
+
+        const textSpan = document.createElement('span');
+        textSpan.className = 'option-text';
+        textSpan.textContent = answerText;
+
+        const statusIcon = document.createElement('span');
+        statusIcon.className = 'option-status-icon';
+        if (isAnswered && settings.instantFeedback) {
+          if (optIndex === q.c) statusIcon.textContent = '✓';
+          else if (optIndex === chosen) statusIcon.textContent = '✕';
+        }
+
+        row.append(badge, textSpan, statusIcon);
+
+        row.addEventListener('click', () => {
+          if (settings.instantFeedback && userAnswers[currentIndex] !== null) return;
+          userAnswers[currentIndex] = optIndex;
+          renderCurrentQuestion();
+          renderQuestionGrid();
+          updateHeaderAndBadges();
+        });
+
+        optionsContainer.appendChild(row);
+      });
+
+      // Erklärung
+      const expBox = document.getElementById('explanationBox');
+      if (isAnswered && settings.instantFeedback) {
+        const isRight = chosen === q.c;
+        expBox.className = 'explanation-box visible ' + (isRight ? 'is-right' : 'is-wrong');
+        expBox.innerHTML = `<strong>${isRight ? '✅ Richtig!' : '❌ Leider falsch.'}</strong> ${q.e}`;
+      } else {
+        expBox.className = 'explanation-box';
+        expBox.innerHTML = '';
+      }
+
+      // Zurück / Weiter
+      document.getElementById('prevBtn').disabled = currentIndex === 0;
+      const nextBtn = document.getElementById('nextBtn');
+      if (currentIndex === total - 1) {
+        nextBtn.innerHTML = `Auswerten <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+      } else {
+        nextBtn.innerHTML = `Weiter <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>`;
+      }
+
+      // Flag-Button
+      const flagBtn = document.getElementById('flagQuestionBtn');
+      const flagLabel = document.getElementById('flagBtnLabel');
+      if (flaggedQuestions[currentIndex]) {
+        flagBtn.classList.add('flagged');
+        flagLabel.textContent = 'Markierung entfernen';
+      } else {
+        flagBtn.classList.remove('flagged');
+        flagLabel.textContent = 'Frage markieren (Flag)';
+      }
+
+      updateHeaderAndBadges();
+    }
+
+    function renderQuestionGrid() {
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+
+      activeQuestions.forEach((q, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'q-dot';
+        dot.textContent = idx + 1;
+        dot.title = `Frage ${idx + 1}: ${q.t}`;
+
+        const ans = userAnswers[idx];
+        if (ans !== null) {
+          if (settings.instantFeedback) {
+            dot.classList.add(ans === q.c ? 'is-correct' : 'is-wrong');
+          } else {
+            dot.classList.add('is-answered-neutral');
+          }
+        }
+        if (idx === currentIndex) {
+          dot.classList.add('is-current');
+        }
+        if (flaggedQuestions[idx]) {
+          dot.classList.add('is-flagged');
+        }
+
+        dot.addEventListener('click', () => {
+          currentIndex = idx;
+          renderCurrentQuestion();
+          renderQuestionGrid();
+        });
+
+        grid.appendChild(dot);
+      });
+    }
+
+    function updateHeaderAndBadges() {
+      const total = activeQuestions.length;
+      const mode = ORDER_MODES.find(m => m.id === activeOrderId);
+      const answeredCount = userAnswers.filter(a => a !== null).length;
+      const rightCount = userAnswers.filter((a, i) => a === activeQuestions[i].c).length;
+
+      document.getElementById('activeModeLabel').textContent = mode ? `${mode.icon} ${mode.name}` : '';
+      document.getElementById('headerSubCount').textContent = `• Frage ${currentIndex + 1} von ${total}`;
+      document.getElementById('gridCounterTitle').textContent = `Frage ${currentIndex + 1} / ${total}`;
+      document.getElementById('sidebarProgressBadge').textContent = `${answeredCount}/${total}`;
+
+      if (answeredCount > 0) {
+        const pct = Math.round((rightCount / total) * 100);
+        document.getElementById('sidebarScoreBadge').textContent = `${pct}%`;
+      } else {
+        document.getElementById('sidebarScoreBadge').textContent = '–';
+      }
+    }
+
+    /* =====================================================================
+       8. TIMER & AUSWERTUNG / NOTENSCHLÜSSEL
+       ===================================================================== */
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!timerPaused && secondsRemaining > 0) {
+          secondsRemaining--;
+          updateTimerDisplay();
+        }
+      }, 1000);
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerDisplay() {
+      document.getElementById('timerText').textContent = formatTime(secondsRemaining);
+      const elapsed = Math.max(0, totalSeconds - secondsRemaining);
+      document.getElementById('elapsedLabel').textContent = timerPaused
+        ? 'Pausiert (Klick zum Start)'
+        : `Verstrichen: ${formatTime(elapsed)}`;
+      document.getElementById('timerStateText').textContent = timerPaused ? 'Timer pausiert' : 'Verbleibende Zeit';
+
+      const circumference = 2 * Math.PI * 24;
+      const ratio = totalSeconds > 0 ? secondsRemaining / totalSeconds : 0;
+      const offset = circumference * (1 - ratio);
+      const circle = document.getElementById('timerCircle');
+      circle.style.strokeDashoffset = offset;
+
+      if (ratio < 0.15) circle.style.stroke = '#ef4444';
+      else if (ratio < 0.35) circle.style.stroke = '#f59e0b';
+      else circle.style.stroke = '#22c55e';
+    }
+
+    function calculateResults() {
+      const total = activeQuestions.length;
+      const answeredCount = userAnswers.filter(a => a !== null).length;
+      const rightCount = userAnswers.filter((a, i) => a === activeQuestions[i].c).length;
+      const wrongCount = answeredCount - rightCount;
+      const openCount = total - answeredCount;
+      const pct = total > 0 ? (rightCount / total) * 100 : 0;
+
+      const grade = pct >= 92 ? 1 : pct >= 81 ? 2 : pct >= 67 ? 3 : pct >= 50 ? 4 : pct >= 30 ? 5 : 6;
+      const gradeLabels = {
+        1: 'Sehr gut',
+        2: 'Gut',
+        3: 'Befriedigend',
+        4: 'Ausreichend',
+        5: 'Mangelhaft',
+        6: 'Ungenügend'
+      };
+
+      return { total, answeredCount, rightCount, wrongCount, openCount, pct, grade, gradeText: gradeLabels[grade] };
+    }
+
+    function buildGradeTableHtml(activeGrade) {
+      const rows = [
+        { g: 1, label: 'Note 1 (sehr gut)', req: 'ab 92 %' },
+        { g: 2, label: 'Note 2 (gut)', req: 'ab 81 %' },
+        { g: 3, label: 'Note 3 (befriedigend)', req: 'ab 67 %' },
+        { g: 4, label: 'Note 4 (ausreichend)', req: 'ab 50 %' },
+        { g: 5, label: 'Note 5 (mangelhaft)', req: 'ab 30 %' },
+        { g: 6, label: 'Note 6 (ungenügend)', req: 'unter 30 %' }
+      ];
+      return `
+        <table class="grade-table">
+          <thead><tr><th>Note</th><th>Erforderlicher Anteil richtig</th></tr></thead>
+          <tbody>
+            ${rows.map(r => `
+              <tr class="${r.g === activeGrade ? 'active-grade' : ''}">
+                <td>${r.label}</td>
+                <td>${r.req}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function openEvaluationModal() {
+      // Falls Sofort-Feedback aus war, jetzt alle Antworten aufdecken
+      if (!settings.instantFeedback) {
+        settings.instantFeedback = true;
+        renderCurrentQuestion();
+        renderQuestionGrid();
+      }
+
+      const res = calculateResults();
+      const elapsed = formatTime(Math.max(0, totalSeconds - secondsRemaining));
+
+      document.getElementById('modalTitle').textContent = 'Quiz-Auswertung & Note';
+      const secBtn = document.getElementById('modalSecondaryBtn');
+      secBtn.style.display = 'inline-flex';
+      secBtn.textContent = 'Detail-Übersicht öffnen';
+      secBtn.onclick = () => {
+        closeModal();
+        switchView('evalView');
+      };
+
+      document.getElementById('modalBody').innerHTML = `
+        <div style="background: var(--option-bg); border:1px solid var(--border-subtle); border-radius:10px; padding:16px; margin-bottom:16px;">
+          <div style="font-size:13.5px; color:var(--text-secondary);">Dein Gesamtergebnis:</div>
+          <div style="font-size:23px; font-weight:700; margin:4px 0;">
+            ${res.rightCount} von ${res.total} richtig (${res.pct.toFixed(0)} %) – <span style="color:var(--green);">Note ${res.grade} (${res.gradeText})</span>
+          </div>
+          <div style="font-size:12.5px; color:var(--text-secondary);">
+            Benötigte Zeit: ${elapsed} • Falsch: ${res.wrongCount} • Unbeantwortet: ${res.openCount} (zählen als falsch)
+          </div>
+        </div>
+        ${buildGradeTableHtml(res.grade)}
+      `;
+
+      document.getElementById('infoModal').classList.add('open');
+    }
+
+    function openGradeKeyModal() {
+      const res = calculateResults();
+      document.getElementById('modalTitle').textContent = 'Notenschlüssel (1–6) & Bedienung';
+      const secBtn = document.getElementById('modalSecondaryBtn');
+      secBtn.style.display = 'inline-flex';
+      secBtn.textContent = 'Zur Auswertungs-Ansicht';
+      secBtn.onclick = () => {
+        closeModal();
+        switchView('evalView');
+      };
+
+      document.getElementById('modalBody').innerHTML = `
+        <p style="font-size:13.5px; color:var(--text-secondary); margin-bottom:10px;">
+          Aktueller Zwischenstand: <strong>${res.rightCount} von ${res.total}</strong> richtig (${res.pct.toFixed(0)} %) → aktuell <strong>Note ${res.grade} (${res.gradeText})</strong>.
+        </p>
+        ${buildGradeTableHtml(res.grade)}
+        <div style="margin-top:14px; padding:12px; background:var(--option-bg); border-radius:8px; font-size:12.5px; color:var(--text-secondary);">
+          <strong>Tastaturkürzel:</strong> <code>←</code> / <code>→</code> Blättern • <code>1–4</code> oder <code>A–D</code> Antworten • <code>Strg+K</code> Suche
+        </div>
+      `;
+      document.getElementById('infoModal').classList.add('open');
+    }
+
+    function openNeedHelpModal() {
+      const q = activeQuestions[currentIndex];
+      document.getElementById('modalTitle').textContent = `Hilfe zu Frage ${currentIndex + 1}`;
+      document.getElementById('modalSecondaryBtn').style.display = 'none';
+      document.getElementById('modalBody').innerHTML = `
+        <div style="margin-bottom:10px;">
+          <span class="question-topic-tag">${q.t}</span>
+        </div>
+        <p style="font-size:14px; margin-bottom:12px; font-weight:600;">${q.q}</p>
+        <div style="padding:14px; background:var(--option-bg); border:1px solid var(--border-subtle); border-radius:8px; font-size:13.5px; color:var(--text-secondary);">
+          💡 <strong>Lernhinweis:</strong> ${q.e}
+        </div>
+      `;
+      document.getElementById('infoModal').classList.add('open');
+    }
+
+    function openSettingsModal() {
+      document.getElementById('modalTitle').textContent = 'Quiz-Einstellungen';
+      document.getElementById('modalSecondaryBtn').style.display = 'none';
+      document.getElementById('modalBody').innerHTML = `
+        <div class="setting-row">
+          <div>
+            <div style="font-weight:600; font-size:14px;">Sofort-Feedback &amp; Erklärung</div>
+            <div style="font-size:12px; color:var(--text-secondary);">Zeigt direkt nach dem Anklicken, ob die Antwort richtig ist.</div>
+          </div>
+          <select class="setting-select" id="settingFeedbackSelect">
+            <option value="true" ${settings.instantFeedback ? 'selected' : ''}>Aktiviert (Übungsmodus)</option>
+            <option value="false" ${!settings.instantFeedback ? 'selected' : ''}>Erst bei Auswertung (Prüfungsmodus)</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div style="font-weight:600; font-size:14px;">Timer-Dauer (Minuten)</div>
+            <div style="font-size:12px; color:var(--text-secondary);">Setzt den Countdown-Ring neu.</div>
+          </div>
+          <select class="setting-select" id="settingTimerSelect">
+            <option value="15" ${settings.timerMinutes === 15 ? 'selected' : ''}>15 Minuten</option>
+            <option value="25" ${settings.timerMinutes === 25 ? 'selected' : ''}>25 Minuten</option>
+            <option value="35" ${settings.timerMinutes === 35 ? 'selected' : ''}>35 Minuten (Standard)</option>
+            <option value="45" ${settings.timerMinutes === 45 ? 'selected' : ''}>45 Minuten</option>
+            <option value="60" ${settings.timerMinutes === 60 ? 'selected' : ''}>60 Minuten</option>
+          </select>
+        </div>
+      `;
+
+      document.getElementById('settingFeedbackSelect').addEventListener('change', (e) => {
+        settings.instantFeedback = e.target.value === 'true';
+        try { localStorage.setItem('linq_quiz_settings', JSON.stringify(settings)); } catch (err) {}
+        renderCurrentQuestion();
+        renderQuestionGrid();
+        showToast(settings.instantFeedback ? '✅ Sofort-Feedback aktiviert' : '📝 Prüfungsmodus aktiviert');
+      });
+
+      document.getElementById('settingTimerSelect').addEventListener('change', (e) => {
+        settings.timerMinutes = Number(e.target.value);
+        try { localStorage.setItem('linq_quiz_settings', JSON.stringify(settings)); } catch (err) {}
+        totalSeconds = settings.timerMinutes * 60;
+        secondsRemaining = totalSeconds;
+        timerPaused = false;
+        updateTimerDisplay();
+        showToast(`⏱️ Timer auf ${settings.timerMinutes} Minuten gesetzt`);
+      });
+
+      document.getElementById('infoModal').classList.add('open');
+    }
+
+    function openConfirmModal(title, message, confirmLabel, onConfirm) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = `<p style="font-size:14px; color:var(--text-secondary);">${message}</p>`;
+      const secBtn = document.getElementById('modalSecondaryBtn');
+      secBtn.style.display = 'inline-flex';
+      secBtn.textContent = confirmLabel;
+      secBtn.onclick = () => {
+        closeModal();
+        onConfirm();
+      };
+      document.getElementById('infoModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('infoModal').classList.remove('open');
+    }
+
+    function renderEvalView(onlyWrongOrOpen = false) {
+      const res = calculateResults();
+      const flaggedCount = flaggedQuestions.filter(Boolean).length;
+
+      document.getElementById('dashboardStats').innerHTML = `
+        <div class="stat-card">
+          <div class="stat-label">Beantwortete Fragen</div>
+          <div class="stat-value">${res.answeredCount} / ${res.total}</div>
+          <div class="stat-sub">${res.openCount} Fragen noch offen</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Richtige Antworten</div>
+          <div class="stat-value" style="color:var(--green);">${res.rightCount} (${res.pct.toFixed(0)}%)</div>
+          <div class="stat-sub">${res.wrongCount} falsch beantwortet</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Aktuelle Note</div>
+          <div class="stat-value" style="color:var(--accent-text);">Note ${res.grade}</div>
+          <div class="stat-sub">${res.gradeText}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Markierte Fragen</div>
+          <div class="stat-value" style="color:var(--amber);">${flaggedCount}</div>
+          <div class="stat-sub">Zum Wiederholen vorgemerkt</div>
+        </div>
+      `;
+
+      document.querySelectorAll('#evalGradeTable tbody tr').forEach(tr => {
+        tr.classList.toggle('active-grade', Number(tr.dataset.grade) === res.grade);
+      });
+
+      // Themen-Fortschritt
+      const topicMap = new Map();
+      activeQuestions.forEach((q, idx) => {
+        if (!topicMap.has(q.t)) topicMap.set(q.t, { total: 0, right: 0 });
+        const entry = topicMap.get(q.t);
+        entry.total++;
+        if (userAnswers[idx] === q.c) entry.right++;
+      });
+
+      document.getElementById('topicBreakdown').innerHTML = Array.from(topicMap.entries()).map(([topic, data]) => {
+        const pct = Math.round((data.right / data.total) * 100);
+        return `
+          <div style="margin-bottom: 12px;">
+            <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+              <span>${topic}</span>
+              <span style="color:var(--text-secondary);">${data.right}/${data.total} richtig (${pct}%)</span>
+            </div>
+            <div style="height:8px; background:var(--bg-main); border-radius:6px; overflow:hidden;">
+              <div style="height:100%; width:${pct}%; background:var(--accent-blue); border-radius:6px;"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Einzelübersicht
+      const listEl = document.getElementById('evalReviewList');
+      listEl.innerHTML = '';
+
+      activeQuestions.forEach((q, idx) => {
+        const ans = userAnswers[idx];
+        const isCorrect = ans === q.c;
+        if (onlyWrongOrOpen && isCorrect) return;
+
+        const row = document.createElement('div');
+        row.className = 'review-item';
+
+        let statusBadge = `<span style="color:var(--text-muted); font-size:12px; font-weight:600;">Unbeantwortet</span>`;
+        if (ans !== null) {
+          statusBadge = isCorrect
+            ? `<span style="color:var(--green); font-size:12px; font-weight:600;">✅ Richtig</span>`
+            : `<span style="color:var(--red); font-size:12px; font-weight:600;">❌ Falsch</span>`;
+        }
+
+        row.innerHTML = `
+          <div style="min-width:0;">
+            <div style="font-size:11.5px; color:var(--accent-text); font-weight:600;">Frage ${idx + 1} • ${q.t}</div>
+            <div style="font-size:13.5px; color:var(--text-primary); margin-top:2px;">${q.q}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; flex-shrink:0;">
+            ${statusBadge}
+            <button type="button" class="btn btn-white" style="padding:6px 12px; font-size:12px;">Öffnen</button>
+          </div>
+        `;
+
+        row.querySelector('button').addEventListener('click', () => {
+          currentIndex = idx;
+          renderCurrentQuestion();
+          renderQuestionGrid();
+          switchView('quizView');
+        });
+
+        listEl.appendChild(row);
+      });
+
+      if (!listEl.children.length) {
+        listEl.innerHTML = `<p style="color:var(--green); font-size:14px;">🎉 Alle Fragen wurden richtig beantwortet!</p>`;
+      }
+    }
+
+    function switchView(viewId) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(viewId).classList.add('active');
+
+      document.querySelectorAll('.nav-item[data-view]').forEach(btn => {
+        btn.classList.toggle('active-tab', btn.dataset.view === viewId);
+      });
+
+      if (viewId === 'evalView') renderEvalView(false);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 3200);
+    }
+
+    /* =====================================================================
+       9. EVENT-BINDINGS (ALLE BUTTONS, DROPDOWNS & MODALS)
+       ===================================================================== */
+    function bindEvents() {
+      // Sidebar Einklappen & Mobilmenü
+      document.getElementById('collapseSidebarBtn').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.toggle('collapsed');
+      });
+
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.toggle('mobile-open');
+      });
+
+      // Dropdowns in Sidebar auf-/zuklappen
+      document.getElementById('orderDropdownToggle').addEventListener('click', () => {
+        document.getElementById('orderDropdownToggle').classList.toggle('closed');
+        document.getElementById('orderDropdownList').classList.toggle('closed');
+      });
+
+      document.getElementById('themeDropdownToggle').addEventListener('click', () => {
+        document.getElementById('themeDropdownToggle').classList.toggle('closed');
+        document.getElementById('themeDropdownList').classList.toggle('closed');
+      });
+
+      // Navigation Tabs (Dashboard / Auswertung)
+      document.querySelectorAll('.nav-item[data-view]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchView(btn.dataset.view);
+          document.getElementById('sidebar').classList.remove('mobile-open');
+        });
+      });
+
+      document.getElementById('backToQuizFromEvalBtn').addEventListener('click', () => switchView('quizView'));
+
+      // Topbar Theme-Popover
+      const themePopoverBtn = document.getElementById('topbarThemeBtn');
+      const themePopoverMenu = document.getElementById('themePopoverMenu');
+      themePopoverBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        themePopoverMenu.classList.toggle('open');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!document.getElementById('themePopoverWrap').contains(e.target)) {
+          themePopoverMenu.classList.remove('open');
+        }
+        if (!e.target.closest('.search-box')) {
+          document.getElementById('searchDropdown').classList.remove('open');
+        }
+      });
+
+      // Topbar & Sidebar Modals (Notenschlüssel, Einstellungen, Status, Hilfe)
+      document.getElementById('topbarGradeBtn').addEventListener('click', openGradeKeyModal);
+      document.getElementById('sidebarHelpBtn').addEventListener('click', openGradeKeyModal);
+      document.getElementById('openNeedHelpBtn').addEventListener('click', openNeedHelpModal);
+      document.getElementById('topbarSettingsBtn').addEventListener('click', openSettingsModal);
+      document.getElementById('sidebarSettingsBtn').addEventListener('click', openSettingsModal);
+
+      document.getElementById('topbarStatusBtn').addEventListener('click', () => {
+        const res = calculateResults();
+        showToast(`📊 Fortschritt: ${res.answeredCount}/${res.total} beantwortet • Aktuell Note ${res.grade}`);
+      });
+
+      // Timer Pausieren/Fortsetzen
+      document.getElementById('timerBoxBtn').addEventListener('click', () => {
+        timerPaused = !timerPaused;
+        updateTimerDisplay();
+        showToast(timerPaused ? '⏸️ Timer pausiert' : '▶️ Timer läuft weiter');
+      });
+
+      // Zurück / Weiter
+      document.getElementById('prevBtn').addEventListener('click', () => {
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderCurrentQuestion();
+          renderQuestionGrid();
+        }
+      });
+
+      document.getElementById('nextBtn').addEventListener('click', () => {
+        if (currentIndex < activeQuestions.length - 1) {
+          currentIndex++;
+          renderCurrentQuestion();
+          renderQuestionGrid();
+        } else {
+          openEvaluationModal();
+        }
+      });
+
+      // Frage markieren (Flag)
+      document.getElementById('flagQuestionBtn').addEventListener('click', () => {
+        flaggedQuestions[currentIndex] = !flaggedQuestions[currentIndex];
+        renderCurrentQuestion();
+        renderQuestionGrid();
+      });
+
+      // Fortschritt speichern
+      document.getElementById('saveProgressBtn').addEventListener('click', () => {
+        try {
+          localStorage.setItem('linq_xml_quiz_save', JSON.stringify({
+            orderId: activeOrderId,
+            currentIndex,
+            userAnswers,
+            flaggedQuestions,
+            secondsRemaining,
+            savedAt: new Date().toLocaleTimeString('de-DE')
+          }));
+          showToast('💾 Fortschritt erfolgreich im Browser gespeichert!');
+        } catch (err) {
+          showToast('⚠️ Speichern im Browser blockiert.');
+        }
+      });
+
+      // Quiz auswerten
+      document.getElementById('evaluateBtn').addEventListener('click', openEvaluationModal);
+
+      // Quiz zurücksetzen (wählt wieder eine zufällige Reihenfolge)
+      document.getElementById('sidebarResetBtn').addEventListener('click', () => {
+        const randomIdx = Math.floor(Math.random() * ORDER_MODES.length);
+        initialRandomOrderId = ORDER_MODES[randomIdx].id;
+        startQuizWithMode(initialRandomOrderId, true);
+        document.getElementById('sidebar').classList.remove('mobile-open');
+      });
+
+      // Filter in Auswertungsansicht
+      document.getElementById('filterAllReviewBtn').addEventListener('click', () => renderEvalView(false));
+      document.getElementById('filterWrongReviewBtn').addEventListener('click', () => renderEvalView(true));
+
+      // Modal schließen
+      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+      document.getElementById('modalOkBtn').addEventListener('click', closeModal);
+      document.getElementById('infoModal').addEventListener('click', (e) => {
+        if (e.target.id === 'infoModal') closeModal();
+      });
+
+      // Live-Suche
+      const searchInput = document.getElementById('searchInput');
+      const searchDropdown = document.getElementById('searchDropdown');
+
+      searchInput.addEventListener('input', () => {
+        const qText = searchInput.value.trim().toLowerCase();
+        if (!qText) {
+          searchDropdown.classList.remove('open');
+          return;
+        }
+        const matches = activeQuestions
+          .map((item, idx) => ({ item, idx }))
+          .filter(({ item }) =>
+            item.q.toLowerCase().includes(qText) ||
+            item.t.toLowerCase().includes(qText) ||
+            (item.code && item.code.toLowerCase().includes(qText))
+          )
+          .slice(0, 12);
+
+        if (!matches.length) {
+          searchDropdown.innerHTML = `<div class="search-result-item" style="color:var(--text-muted);">Keine passenden Fragen gefunden</div>`;
+        } else {
+          searchDropdown.innerHTML = matches.map(({ item, idx }) => `
+            <div class="search-result-item" data-idx="${idx}">
+              <div style="font-size:11px; color:var(--accent-text); font-weight:600;">Frage ${idx + 1} • ${item.t}</div>
+              <div style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${item.q}</div>
+            </div>
+          `).join('');
+
+          searchDropdown.querySelectorAll('.search-result-item[data-idx]').forEach(el => {
+            el.addEventListener('click', () => {
+              currentIndex = Number(el.dataset.idx);
+              renderCurrentQuestion();
+              renderQuestionGrid();
+              switchView('quizView');
+              searchDropdown.classList.remove('open');
+              searchInput.value = '';
+            });
+          });
+        }
+        searchDropdown.classList.add('open');
+      });
+
+      // Tastatursteuerung
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          searchInput.focus();
+          return;
+        }
+        if (e.key === 'Escape') {
+          closeModal();
+          themePopoverMenu.classList.remove('open');
+          searchDropdown.classList.remove('open');
+          return;
+        }
+        if (document.activeElement === searchInput) return;
+        if (document.getElementById('infoModal').classList.contains('open')) return;
+        if (!document.getElementById('quizView').classList.contains('active')) return;
+
+        if (e.key === 'ArrowRight') {
+          document.getElementById('nextBtn').click();
+        } else if (e.key === 'ArrowLeft') {
+          document.getElementById('prevBtn').click();
+        } else if (['1', '2', '3', '4', 'a', 'b', 'c', 'd'].includes(e.key.toLowerCase())) {
+          const map = { '1': 0, 'a': 0, '2': 1, 'b': 1, '3': 2, 'c': 2, '4': 3, 'd': 3 };
+          const optIdx = map[e.key.toLowerCase()];
+          const btns = document.querySelectorAll('#optionsContainer .option-row');
+          if (btns[optIdx]) btns[optIdx].click();
+        }
+      });
+    }
+
+    /* =====================================================================
+       10. HINTERGRUND-CANVAS ENGINE FÜR ALLE 8 THEMES
+       ===================================================================== */
+    function initCanvasEngine() {
+      const treeCv = document.getElementById('bgTreesCanvas');
+      const tctx = treeCv.getContext('2d');
+      const fxCv = document.getElementById('bgEffectsCanvas');
+      const ctx = fxCv.getContext('2d');
+
+      let W = innerWidth, H = innerHeight;
+      let mx = W / 2, my = H / 2;
+      let leftMouseDown = false;
+      let rightMouseDown = false;
+
+      let sakuraEmitters = [];
+      let particles = [];
+      let mouseTrail = [];
+
+      function resizeAll() {
+        W = treeCv.width = fxCv.width = innerWidth;
+        H = treeCv.height = fxCv.height = innerHeight;
+        drawStaticLayer();
+      }
+      addEventListener('resize', resizeAll);
+
+      // Kontextmenü nur im Sakura-Theme bei Rechtsklick auf freien Hintergrund unterdrücken (Buttons/Modals bleiben frei)
+      addEventListener('contextmenu', (e) => {
+        if (activeThemeId === 'sakura' && !e.target.closest('button, input, select, .modal-box, .sidebar')) {
+          e.preventDefault();
+        }
+      });
+
+      addEventListener('mousedown', (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        if (e.button === 0) leftMouseDown = true;
+        if (e.button === 2 && activeThemeId === 'sakura') {
+          rightMouseDown = true;
+          spawnSakuraBlast(true);
+        }
+      });
+
+      addEventListener('mouseup', (e) => {
+        if (e.button === 0) leftMouseDown = false;
+        if (e.button === 2) rightMouseDown = false;
+      });
+
+      addEventListener('mousemove', (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        if (activeThemeId === 'sakura' && leftMouseDown) {
+          spawnSakuraTrail(mx, my);
+          spawnSakuraTrail(mx, my);
+        }
+        if (activeThemeId === 'lichterschweif') {
+          mouseTrail.push({ x: mx, y: my, life: 1, hue: (performance.now() * 0.12) % 360 });
+          if (mouseTrail.length > 48) mouseTrail.shift();
+        }
+      });
+
+      // Prozedurale Sakura-Bäume auf Ebene 0
+      function rngMaker(seed) {
+        return function () {
+          seed |= 0;
+          seed = (seed + 0x6D2B79F5) | 0;
+          let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function drawSakuraTree(x, baseY, h, seed, alpha) {
+        const rnd = rngMaker(seed);
+        const tips = [];
+        function branch(x1, y1, len, ang, w, depth) {
+          const x2 = x1 + Math.cos(ang) * len;
+          const y2 = y1 + Math.sin(ang) * len;
+          tctx.strokeStyle = `rgba(95, 50, 62, ${alpha})`;
+          tctx.lineWidth = w;
+          tctx.lineCap = 'round';
+          tctx.beginPath();
+          tctx.moveTo(x1, y1);
+          tctx.quadraticCurveTo((x1 + x2) / 2 + (rnd() - 0.5) * len * 0.28, (y1 + y2) / 2, x2, y2);
+          tctx.stroke();
+          if (depth <= 0 || len < 10) {
+            tips.push([x2, y2]);
+            return;
+          }
+          const n = depth > 3 ? 2 : 2 + (rnd() < 0.4 ? 1 : 0);
+          for (let i = 0; i < n; i++) {
+            const da = (rnd() - 0.5) * 1.1 + (i - (n - 1) / 2) * 0.45;
+            branch(x2, y2, len * (0.68 + rnd() * 0.12), ang + da, Math.max(w * 0.66, 1), depth - 1);
+          }
+        }
+        branch(x, baseY, h * 0.28, -Math.PI / 2 + (rnd() - 0.5) * 0.14, h * 0.042, 6);
+        const cols = ['255,183,208', '255,160,195', '255,205,225', '248,140,180'];
+        tips.forEach(([tx, ty]) => {
+          const R = h * 0.072;
+          for (let i = 0; i < 8; i++) {
+            const a = rnd() * 6.283, d = rnd() * R;
+            const px = tx + Math.cos(a) * d, py = ty + Math.sin(a) * d * 0.8;
+            tctx.fillStyle = `rgba(${cols[(rnd() * cols.length) | 0]}, ${alpha * (0.35 + rnd() * 0.4)})`;
+            tctx.beginPath();
+            tctx.arc(px, py, R * (0.35 + rnd() * 0.4), 0, 6.283);
+            tctx.fill();
+          }
+          sakuraEmitters.push([tx, ty, R]);
+        });
+      }
+
+      function drawStaticLayer() {
+        tctx.clearRect(0, 0, W, H);
+        sakuraEmitters = [];
+        if (activeThemeId === 'sakura') {
+          drawSakuraTree(W * 0.05, H * 1.03, H * 0.92, 3, 0.75);
+          drawSakuraTree(W * 0.95, H * 1.03, H * 0.95, 11, 0.75);
+          drawSakuraTree(W * 0.24, H * 1.02, H * 0.55, 7, 0.45);
+          drawSakuraTree(W * 0.82, H * 1.02, H * 0.55, 21, 0.45);
+        }
+      }
+
+      // Sakura Partikel-Helfer
+      const PCOL = ['#f8a5c2', '#f48fb1', '#ffc1d9', '#ff9ec4', '#fbb6ce'];
+      function newPetal(x, y, kind) {
+        return {
+          x, y, vx: 0, vy: 0,
+          r: 9 + Math.random() * 9,
+          a: Math.random() * 6.283,
+          va: (Math.random() - 0.5) * 0.08,
+          ph: Math.random() * 6.283,
+          kind,
+          col: PCOL[(Math.random() * PCOL.length) | 0],
+          life: 1,
+          flip: Math.random() * 6.283
+        };
+      }
+
+      function spawnSakuraTrail(x, y) {
+        const p = newPetal(x + (Math.random() - 0.5) * 18, y + (Math.random() - 0.5) * 18, 'trail');
+        p.vx = (Math.random() - 0.5) * 2;
+        p.vy = Math.random() * 1.5;
+        particles.push(p);
+      }
+
+      function spawnSakuraBlast(initial) {
+        const n = initial ? 55 : 2;
+        for (let i = 0; i < n; i++) {
+          const a = Math.random() * 6.283, d = Math.random() * 35;
+          const p = newPetal(mx + Math.cos(a) * d, my + Math.sin(a) * d, 'shot');
+          const s = 12 + Math.random() * 18;
+          p.vx = Math.cos(a) * s;
+          p.vy = Math.sin(a) * s;
+          p.va = (Math.random() - 0.5) * 0.35;
+          particles.push(p);
+        }
+      }
+
+      // Reset bei Theme-Wechsel
+      window.resetCanvasThemeState = function (themeId) {
+        particles = [];
+        mouseTrail = [];
+        drawStaticLayer();
+
+        if (themeId === 'raindrop') {
+          for (let i = 0; i < 120; i++) {
+            particles.push({
+              x: Math.random() * W,
+              y: Math.random() * H,
+              len: 14 + Math.random() * 18,
+              vy: 11 + Math.random() * 8,
+              vx: -2.2,
+              alpha: 0.2 + Math.random() * 0.45
+            });
+          }
+        } else if (themeId === 'nebel') {
+          for (let i = 0; i < 18; i++) {
+            particles.push({
+              x: Math.random() * W,
+              y: Math.random() * H,
+              r: 140 + Math.random() * 180,
+              vx: (Math.random() - 0.5) * 0.45,
+              vy: (Math.random() - 0.5) * 0.25,
+              alpha: 0.04 + Math.random() * 0.05
+            });
+          }
+        } else if (themeId === 'lichterschweif') {
+          for (let i = 0; i < 42; i++) {
+            particles.push({
+              x: Math.random() * W,
+              y: Math.random() * H,
+              vx: (Math.random() - 0.5) * 0.9,
+              vy: (Math.random() - 0.5) * 0.9,
+              r: 2 + Math.random() * 2.5,
+              ph: Math.random() * 6.28,
+              hue: 35 + Math.random() * 30
+            });
+          }
+        } else if (themeId === 'matrix') {
+          const cols = Math.floor(W / 22);
+          for (let i = 0; i < cols; i++) {
+            particles.push({
+              x: i * 22 + 6,
+              y: Math.random() * -H,
+              speed: 3 + Math.random() * 4.5,
+              chars: ['<XElement/>', 'XDocument', 'Where()', 'Select()', '01', 'LINQ', '=>', 'new']
+            });
+          }
+        } else if (themeId === 'cosmos') {
+          for (let i = 0; i < 130; i++) {
+            particles.push({
+              x: Math.random() * W,
+              y: Math.random() * H,
+              bx: Math.random() * W,
+              by: Math.random() * H,
+              r: 0.8 + Math.random() * 2.1,
+              ph: Math.random() * 6.28,
+              col: Math.random() > 0.3 ? '#e9d5ff' : '#93c5fd'
+            });
+          }
+        }
+      };
+
+      resizeAll();
+      window.resetCanvasThemeState(activeThemeId);
+
+      let tick = 0;
+      function animate() {
+        tick++;
+        ctx.clearRect(0, 0, W, H);
+
+        if (activeThemeId === 'standard') {
+          const g = ctx.createRadialGradient(W * 0.65, H * 0.2, 20, W * 0.65, H * 0.2, W * 0.55);
+          g.addColorStop(0, 'rgba(10, 102, 194, 0.10)');
+          g.addColorStop(1, 'rgba(15, 20, 34, 0)');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, W, H);
+        }
+
+        else if (activeThemeId === 'sakura') {
+          const ambCount = particles.filter(p => p.kind === 'ambient').length;
+          if (ambCount < 85 && tick % 8 === 0 && sakuraEmitters.length) {
+            const [ex, ey, R] = sakuraEmitters[(Math.random() * sakuraEmitters.length) | 0];
+            const p = newPetal(ex + (Math.random() - 0.5) * R * 1.5, ey + R, 'ambient');
+            p.vx = (Math.random() - 0.5) * 0.7;
+            p.vy = 0.8 + Math.random() * 0.7;
+            particles.push(p);
+          }
+          if (rightMouseDown) spawnSakuraBlast(false);
+
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            if (rightMouseDown) {
+              const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy) || 1;
+              if (d < 360) {
+                const f = (1 - d / 360) * 5 + 1.2;
+                p.vx += (dx / d) * f;
+                p.vy += (dy / d) * f;
+                p.kind = 'shot';
+              }
+            }
+            if (p.kind === 'shot') {
+              p.vx *= 0.99;
+              p.vy = p.vy * 0.99 + 0.03;
+            } else if (p.kind === 'trail') {
+              p.vx *= 0.97;
+              p.vy = p.vy * 0.97 + 0.03;
+              p.life -= 0.008;
+            } else {
+              p.vx += Math.sin(tick * 0.015 + p.ph) * 0.015;
+              p.vx *= 0.985;
+            }
+            p.x += p.vx;
+            p.y += p.vy;
+            p.a += p.va;
+            p.flip += 0.04;
+
+            if (p.life <= 0 || p.y > H + 50 || p.x < -300 || p.x > W + 300) {
+              particles.splice(i, 1);
+              continue;
+            }
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.a);
+            ctx.scale(1, Math.abs(Math.cos(p.flip)) * 0.7 + 0.3);
+            ctx.globalAlpha = Math.max(Math.min(p.life, 0.9), 0);
+            const r = p.r;
+            ctx.fillStyle = p.col;
+            ctx.beginPath();
+            ctx.moveTo(0, r * 0.9);
+            ctx.bezierCurveTo(r * 1.1, r * 0.5, r * 1.0, -r * 0.8, r * 0.25, -r);
+            ctx.lineTo(0, -r * 0.7);
+            ctx.lineTo(-r * 0.25, -r);
+            ctx.bezierCurveTo(-r * 1.0, -r * 0.8, -r * 1.1, r * 0.5, 0, r * 0.9);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        else if (activeThemeId === 'raindrop') {
+          ctx.strokeStyle = 'rgba(125, 211, 252, 0.35)';
+          ctx.lineWidth = 1.3;
+          particles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy);
+            if (d < 120 && d > 0) {
+              p.x += (dx / d) * 3;
+            }
+            if (p.y > H) {
+              p.y = -20;
+              p.x = Math.random() * (W + 100);
+            }
+            ctx.globalAlpha = p.alpha;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p.x + p.vx * 1.4, p.y + p.len);
+            ctx.stroke();
+          });
+          ctx.globalAlpha = 1;
+        }
+
+        else if (activeThemeId === 'nebel') {
+          particles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy) || 1;
+            if (d < 260) {
+              p.x += (dx / d) * 0.8;
+              p.y += (dy / d) * 0.8;
+            }
+            if (p.x < -p.r) p.x = W + p.r;
+            if (p.x > W + p.r) p.x = -p.r;
+            if (p.y < -p.r) p.y = H + p.r;
+            if (p.y > H + p.r) p.y = -p.r;
+
+            const grad = ctx.createRadialGradient(p.x, p.y, 10, p.x, p.y, p.r);
+            grad.addColorStop(0, `rgba(52, 211, 153, ${p.alpha})`);
+            grad.addColorStop(1, 'rgba(14, 21, 20, 0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, 6.283);
+            ctx.fill();
+          });
+        }
+
+        else if (activeThemeId === 'lichterschweif') {
+          // Glühwürmchen
+          particles.forEach(p => {
+            p.x += p.vx + Math.sin(tick * 0.02 + p.ph) * 0.35;
+            p.y += p.vy + Math.cos(tick * 0.018 + p.ph) * 0.35;
+            if (p.x < 0) p.x = W;
+            if (p.x > W) p.x = 0;
+            if (p.y < 0) p.y = H;
+            if (p.y > H) p.y = 0;
+
+            const glow = 0.45 + 0.55 * Math.sin(tick * 0.05 + p.ph);
+            const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
+            g.addColorStop(0, `hsla(${p.hue}, 95%, 65%, ${glow})`);
+            g.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r * 5, 0, 6.283);
+            ctx.fill();
+          });
+
+          // Maus-Lichterschweif
+          for (let i = mouseTrail.length - 1; i >= 0; i--) {
+            const pt = mouseTrail[i];
+            pt.life -= 0.024;
+            if (pt.life <= 0) {
+              mouseTrail.splice(i, 1);
+              continue;
+            }
+            const rad = pt.life * 22;
+            const g = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, rad);
+            g.addColorStop(0, `hsla(${pt.hue}, 100%, 70%, ${pt.life * 0.85})`);
+            g.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, rad, 0, 6.283);
+            ctx.fill();
+          }
+        }
+
+        else if (activeThemeId === 'matrix') {
+          ctx.font = '12px "JetBrains Mono", monospace';
+          particles.forEach((col, idx) => {
+            col.y += col.speed;
+            if (col.y > H + 40) col.y = -40;
+            const txt = col.chars[(tick + idx) % col.chars.length];
+            ctx.fillStyle = 'rgba(34, 197, 94, 0.22)';
+            ctx.fillText(txt, col.x, col.y);
+          });
+        }
+
+        else if (activeThemeId === 'aurora') {
+          for (let band = 0; band < 3; band++) {
+            ctx.beginPath();
+            ctx.moveTo(0, H * 0.35);
+            for (let x = 0; x <= W; x += 40) {
+              const y = H * (0.22 + band * 0.1) +
+                Math.sin(x * 0.004 + tick * 0.012 + band) * 55 +
+                Math.cos(x * 0.008 - tick * 0.01) * 30;
+              ctx.lineTo(x, y);
+            }
+            ctx.lineTo(W, 0);
+            ctx.lineTo(0, 0);
+            ctx.closePath();
+            const grad = ctx.createLinearGradient(0, 0, W, H * 0.45);
+            grad.addColorStop(0, band % 2 === 0 ? 'rgba(45, 212, 191, 0.08)' : 'rgba(139, 92, 246, 0.07)');
+            grad.addColorStop(1, 'rgba(8, 15, 30, 0)');
+            ctx.fillStyle = grad;
+            ctx.fill();
+          }
+        }
+
+        else if (activeThemeId === 'cosmos') {
+          particles.forEach(p => {
+            const dx = mx - p.bx, dy = my - p.by, d = Math.hypot(dx, dy) || 1;
+            const pull = d < 240 ? (1 - d / 240) * 18 : 0;
+            const px = p.bx + (dx / d) * pull;
+            const py = p.by + (dy / d) * pull;
+            const alpha = 0.35 + 0.65 * Math.abs(Math.sin(tick * 0.025 + p.ph));
+
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = p.col;
+            ctx.beginPath();
+            ctx.arc(px, py, p.r, 0, 6.283);
+            ctx.fill();
+          });
+          ctx.globalAlpha = 1;
+        }
+
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    // Start
+    initApp();
+  </script>
+</body>
+</html>
